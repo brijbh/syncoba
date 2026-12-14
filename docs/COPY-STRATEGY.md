@@ -38,3 +38,17 @@ Compare native and buffered copying on the same hardware using identical durabil
 - [Windows CopyFile2](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-copyfile2)
 - [The rsync algorithm](https://rsync.samba.org/tech_report/)
 - [Amazon S3 multipart uploads](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html)
+
+## Automatic route evaluation · R20
+
+Agreed goal: evaluate the best available transfer rate when the task and locations are selected. The following mechanics are proposals.
+
+1. **During setup** inspect endpoint capabilities, physical drive relationships where known, workload mix, network state and recent measurements for the same route. Invalidate results when endpoint identity, path, operation, policy or connection changes. Show “Estimating” or “Measure at start” when evidence is missing. Never invent a rate from advertised link speed.
+2. **Before Start** offer an explicit Test now for a fresh measurement. Disclose temporary storage, traffic, cloud cost and cleanup. Use only job-owned, uniquely created scratch paths where supported. Treat cached or short samples as estimates. Never overwrite existing names, move originals or silently upload user content. For Compare and Verify use read-only checks. If probes are prohibited, use estimates and normal work.
+3. **After authorization** start with conservative resource limits. Measure useful committed bytes per second and files per second on real work, separately from hashing, retries and metadata overhead. Use representative work already in the job. Skip dedicated tests for short jobs. Compare like-sized batches, one tuning variable at a time.
+4. **While running** select the least resource-intensive configuration near the best sustained performance. Back off on latency, provider throttling, errors or memory pressure. Re-evaluate after reconnect and workload changes. Limit combined activity at shared disks and links. Track service per leg so a slow destination cannot starve another.
+5. **Report** actual rates, elapsed time through verification, selected profile, effective bottleneck if known and whether a limit was active. Never use a benchmark result as a hard ceiling or a promise.
+
+Proposed Options: Auto (default), Maximum, Background and Custom. Custom can limit aggregate bytes per second, per-target bandwidth and concurrent work. Explicit caps, memory budgets, integrity checks and removal gates apply to every mode. Preserve read-only operation semantics.
+
+Reference: [FastCopy manual](https://fastcopy.jp/help/fastcopy_eng.htm), especially device selection, I/O settings and speed control. Treat implementation parameters as benchmark candidates.

@@ -23,6 +23,7 @@ All cases are **planned**. Start with synthetic data in isolated roots, a separa
 | AT17 | R17 | Map three sources of 10, 30 and 60 GB into three folders on one volume. Disconnect the largest after the first two finish. | Plan for 100 GB before overhead. Show 40% delivered and resume only outstanding work. Reject alias overlaps and insufficient combined space. |
 | AT18 | R18 | Try equal-size different bytes, identical bytes under distinct names, case-only collisions and a file changed after scanning. | Preserve distinct content. Count verified savings only where the user approves a skip. Revalidate the retained copy. |
 | AT19 | R19 | Move to three targets. Corrupt one copy, disconnect a verified target and interrupt cleanup on retry. | Required receipts gate removal. Preserve unverified originals. Recover the cleanup journal without removing new files or duplicating completed deliveries. |
+| AT20 | R20 | Try a short local copy, a mixed-size job, a shared network link and a throttled cloud leg. Change target mid-check and interrupt a diagnostic. | Discard stale measurements. No preapproval writes or billable probes. Keep short jobs moving, honor caps, retune on contention, remove only owned test data and report uncertainty. Verification and Move rules remain enforced. |
 
 ## AT06 · operation fixtures
 

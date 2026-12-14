@@ -23,6 +23,7 @@ These IDs describe intended behavior. The [feature matrix](FEATURE-MATRIX.md) pr
 | R17 | Consolidate | Map multiple source roots to individual folders on one destination device. Preview the resolved tree and aggregate space by volume. Preserve the originals. |
 | R18 | Review duplicates | Show same-content groups, path conflicts and potential savings separately. Skipping requires an approved rule and a verified retained copy. |
 | R19 | Move to multiple targets | Make each selected destination required. Defer removal until all required copies are committed and content-verified under the chosen policy. |
+| R20 | Optimize each route automatically | Once operation and endpoints are set, evaluate the route, estimate a sustainable rate and tune during authorized work. Expose speed options, measurement status and limits per destination. |
 
 ## Operation contract
 

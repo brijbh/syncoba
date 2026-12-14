@@ -14,3 +14,7 @@ These are proposed test budgets, with measurements pending. Record OS, build, fi
 Start with conservative concurrency and a shared resource budget. Bound buffers, log sizes, open handles and UI updates. Apply backpressure before starting work. Reduce pressure on disk contention, thermal limits or provider throttling. Never claim speed improvements without a comparable baseline.
 
 Run first on disposable fixtures. Stop the experiment on uncontrolled process growth, sustained desktop unresponsiveness or unexpected writes. Record unavailable hardware cases as untested.
+
+## Calibration experiments
+
+Include setup overhead in elapsed time. Compare Auto against conservative fixed settings and the best measured safe configuration on the same fixture. Log useful throughput, file rate, response latency, working set and verification time. Repeat with cold and warm caches, simultaneous destinations sharing one link, variable Wi-Fi, small files and cloud rate limiting. Check for oscillation, misleading burst rates and incorrect reuse of stale measurements. Report the cost of calibration separately.
