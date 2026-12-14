@@ -1,0 +1,9 @@
+# Working on Syncoba
+
+Read [the decision register](docs/DECISIONS.md), [requirements](docs/PRD.md) and [development plan](docs/DEVELOPMENT-PLAN.md) first. Current scope is documentation and design. Wait for product-owner approval of the baseline before application implementation.
+
+- Keep approved decisions distinct from proposals. Update matching acceptance cases when requirements change.
+- Use disposable local roots, test credentials and synthetic data. Keep personal paths, hostnames, identifiers, secrets and real transfer reports out of commits.
+- Keep file access in the native core and enforce scope on every mutation. Cover cancellation, retry, crash recovery and competing changes.
+- Record the exact checks run and identify untested platforms. Never describe a mockup or proposed benchmark as a working feature or measured result.
+- After approval, own routine engineering, tests and fixes within scope. Ask for product decisions or necessary access when genuinely blocked. Keep releases and real-data operations separately authorized.

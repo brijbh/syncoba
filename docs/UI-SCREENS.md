@@ -1,0 +1,28 @@
+# Screen inventory
+
+## Approved Home · variation 3
+
+![Backup setup with sentence controls on the left and a one-way backup explanation on the right](assets/home.png)
+
+Public mockup with sample locations and illustrative counts. The approved decision covers layout and visual direction. Refine the destination edit message to “Edits on Server do not go back to Laptop. A later backup may replace them.” Explain the configured retention rule alongside it.
+
+## Remaining design review
+
+| Screen or state | What the user must see and do |
+|---|---|
+| Empty home | Choose an operation, drop files or get help. Explain what is missing before Start. |
+| Operation menu | Read plain-language consequences and try add/edit/delete examples. |
+| Dual-pane picker | Browse local, saved and remote endpoints, paste paths, inspect selections and resolve collisions. |
+| Multiple destinations | Add and remove targets, read route and independent health, see aggregate transfer volume. |
+| Preflight | Inspect checks, unknowns, warnings, action counts, exclusions and any deletion preview. |
+| Activity | See overall progress and per-target throughput, estimates, remaining bytes, retries, pause and stop. |
+| Watching | Show last good run, pending changes, connection health and next scan. |
+| Compact monitor | Follow a job, pause or return to Activity. Closing monitor leaves the job visible in Activity. |
+| Connections | Test, save, pair, reconnect or revoke access. Show permissions and companion benefits. |
+| Interruption | Explain retained progress, next retry, affected endpoint and manual recovery. |
+| Conflict | Compare timestamps, paths and available hashes. Choose an outcome and inspect its scope. |
+| Completion | Separate delivery, verification and reporting outcomes. Retry failures or export a report. |
+| History and restore | Filter runs, open reports, repeat with new checks, preview and restore older versions. |
+| Settings | Manage bandwidth, concurrency, startup, notifications, retention, accessibility and privacy. |
+
+Prototype with synthetic data. Review loading, empty, offline, error, keyboard, narrow window and dark states before freezing the screen set.

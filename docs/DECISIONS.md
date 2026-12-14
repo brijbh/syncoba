@@ -1,0 +1,25 @@
+# Decision register
+
+Baseline · 14 December 2026 · Design review in progress
+
+| ID | Agreed direction | Consequence |
+|---|---|---|
+| D01 | Public product Syncoba, repository cubbon | Use Syncoba in the interface and distribution. |
+| D02 | Blue double-arrow S and lowercase pixel wordmark B | Standalone icon must remain recognizable at 26 px. |
+| D03 | Light home variation 3 | 60% sentence controls, 40% illustrated explanation, top navigation, Settings at upper right. |
+| D04 | Large transfers and multiple destinations | Persist progress per destination, limit resources and allow independent recovery. |
+| D05 | Local, remote, mixed OS and cloud endpoints in either role | Negotiate capabilities and disclose the actual route. |
+| D06 | Explain each operation and consequences inline | Use selected locations and examples for add, edit and delete. |
+| D07 | Automatic checks, resume, optional verification and reporting | Start only after authorization and required checks. |
+| D08 | Optional companion and open-source distribution | Support useful operation without installing a companion. |
+| D09 | Freeze product and UX before autonomous implementation | Owner reviews the prototype and specifications, then tests the resulting build. |
+
+## Questions for the freeze review
+
+1. Which operations, connectors and operating systems ship first? See the [proposed sequence](FEATURE-MATRIX.md).
+2. Confirm destination edits, retention limits, lost baselines, mass deletion thresholds and multi-destination move policy. See [integrity](DATA-INTEGRITY.md).
+3. Approve remaining screens, responsive states, scheduling defaults, exclusions and the assistance level. Decide whether automatic background startup is opt-in.
+4. Choose the license, contribution terms, supported versions, update channel and signing process. Confirm the technical stack, companion scope, cloud permissions and email delivery mechanism.
+5. Approve measurable resource limits, validation levels, test environments and release gates.
+
+Record future decisions with date, owner, affected requirement IDs, rationale and replacement decision when applicable. Silence leaves an open item pending.
