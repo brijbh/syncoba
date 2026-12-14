@@ -10,6 +10,8 @@ Choose what you want to do in a sentence, see what will happen to your files, th
 
 ![Syncoba home screen design with a backup from Laptop to Server](docs/assets/home.png)
 
+[Quick start](docs/QUICK-START.md) · [Programming constitution](CONTRIBUTING.md) · [Error guide](docs/ERROR-CATALOG.md)
+
 ## Try the interactive design
 
 [Download the prototype](prototype/Syncoba.html) using **Download raw file**, then open the HTML locally. [Review the sample scenarios and proposed scope](docs/PROTOTYPE.md). All transfers are simulated.

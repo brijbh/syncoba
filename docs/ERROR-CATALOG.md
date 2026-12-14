@@ -22,3 +22,26 @@ Attach a stable code, operation, affected destination, safe explanation, saved p
 | REPORT-01 | Report delivery failed. | Keep the local result and retry only delivery. |
 
 Example for a disconnected drive — “Archive SSD is offline. 42 GB saved. Backup to Server is still running. Reconnect Archive SSD to resume.”
+
+## How to add a failure
+
+Use one central catalog for user messages, support lookup and future machine-readable results. Assign a stable category and number. Never recycle retired codes. Translate provider errors at the connector boundary. Preserve a redacted cause and retry classification separately from localized prose. Never use translated text to drive recovery.
+
+Include the affected item or destination, impact on originals, confirmed progress, action label, retry conditions, success check and a fallback if the action fails. Offer automatic retry only for transient operations safe to repeat. Avoid generic permission escalation or bypassing identity checks. If a cause is unknown, preserve the original and provide a sanitized diagnostic reference.
+
+### Example · CAP-01
+
+**The archive drive needs 8 GB more space.** The original files are safe. The second destination is still copying.
+
+1. Free at least 8 GB on the archive drive or choose another destination.
+2. Select **Check space again**. A different destination requires a fresh preview.
+3. When the check passes, select **Resume** and confirm progress advances.
+
+If the warning persists, check the account quota or ask the storage owner to review it. This is proposed product copy, with illustrative amounts.
+
+### Proposed coverage checks
+
+- Trigger each mapped failure in a disposable fixture. Confirm the code is searchable and the recommended action resolves the simulated cause or clearly identifies who can.
+- Confirm that a failed retry leaves completed work and originals intact. Repeated notices should share one incident count.
+- For an unexpected failure use **SYS-01**. Pause the affected work, identify the last confirmed state, offer sanitized diagnostics and avoid unsupported claims about recovery.
+- For review, count cases resolved automatically, resolved by a user following the guide, requiring an administrator or provider, and requiring a code fix. Track these separately so the self-service goal can be measured without collecting user telemetry.

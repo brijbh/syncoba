@@ -19,3 +19,7 @@ After freeze, break work into reviewable changes linked to requirement IDs. Reco
 ## Distribution proposal
 
 Run isolated CI across Windows, macOS and Linux for supported targets. Test clean install, upgrade with saved jobs, interrupted migration, rollback and uninstall with optional settings removal. Preserve user data and history. Require package provenance and signature verification for automated updates. Select license and review redistributed components before release. Publishing packages, initiating real transfers and connecting personal accounts require separate authorization.
+
+## Engineering review
+
+Apply the [programming constitution](../CONTRIBUTING.md) at every milestone. Include recovery tests, documentation updates and evidence for performance claims in the change review. Exercise the engine from a headless test harness before coupling it to desktop controls.

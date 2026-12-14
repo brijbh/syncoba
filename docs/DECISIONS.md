@@ -17,6 +17,7 @@ Baseline · 14 December 2026 · Design review in progress
 | D11 | Multi-destination Move | Every selected destination must hold a verified copy before source removal. |
 | D12 | Many-to-one Copy with multiple output folders | Map each source explicitly, preview collisions and offer duplicate analysis. |
 | D13 | Automatic route evaluation after selecting task and endpoints | Measure achievable throughput and adapt. Probe policy, budgets and profile details remain proposed. |
+| D14 | Human-readable modules, descriptive names, generous comments, self-service errors and simple docs | Apply the [programming constitution](../CONTRIBUTING.md) to all contributions. Preserve an engine boundary for future reuse. |
 
 ## Questions for the freeze review
 
