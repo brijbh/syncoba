@@ -26,3 +26,5 @@ Public mockup with sample locations and illustrative counts. The approved decisi
 | Settings | Manage bandwidth, concurrency, startup, notifications, retention, accessibility and privacy. |
 
 Prototype with synthetic data. Review loading, empty, offline, error, keyboard, narrow window and dark states before freezing the screen set.
+
+[Explore the clickable prototype and review coverage](PROTOTYPE.md). The remaining screens are proposals for review.

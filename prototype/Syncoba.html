@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Syncoba · Interactive design review</title>
+<style>
+*{box-sizing:border-box}body{--bg:white;--ink:#101327;--sub:#535d75;--blue:#163cf2;--tint:#e8efff;--line:#d6ddea;--good:#128548;--soft:#f6f8fd;margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Segoe UI",Arial,sans-serif}
+body.dark{--bg:#111526;--ink:#f1f4ff;--sub:#bbc3da;--blue:#abc0ff;--tint:#202e50;--line:#3a435b;--good:#64dda0;--soft:#181f35;color-scheme:dark}
+header,.row,footer,nav,.actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header{padding:0 3vw;border-bottom:1px solid var(--line);justify-content:space-between}
+.brand{width:170px;height:40px;background:url(data:image/webp;base64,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) 57% 51% / 136% auto no-repeat}
+.dark .brand{filter:invert(1) hue-rotate(180deg)}
+button,select,input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);padding:10px 16px;border-radius:10px;max-width:100%}
+button{cursor:pointer;font-weight:600;transition:background .15s}button:hover,button.chosen{background:var(--tint);color:var(--blue)}button:disabled{opacity:.44;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ee943f;outline-offset:3px}
+nav button,.link{border:0;background:none;border-radius:0;padding:12px 5px}
+nav button{padding:22px 10px;border-bottom:4px solid transparent}
+nav button.active{border-color:var(--blue);color:var(--blue)}
+main{min-height:calc(100vh - 124px)}
+.split{display:grid;grid-template-columns:60% 40%}
+section,aside{padding:clamp(24px,4vw,74px) 3.5vw;min-width:0}
+section{display:flex;flex-direction:column;gap:24px}
+aside{background:var(--tint);font-size:clamp(17px,1.45vw,24px)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,3.1vw,52px);letter-spacing:-.04em}h2{font-size:1.7em;letter-spacing:-.035em;line-height:1.2}
+aside p{margin:18px 0}.sentence{font-size:clamp(25px,3.25vw,54px);font-weight:650;letter-spacing:-.04em;line-height:1.25}
+.slot{background:var(--tint);color:var(--blue);border:0;font-size:.76em;padding:13px 17px;overflow-wrap:anywhere;letter-spacing:-.02em;text-align:left}
+.slot span{font-size:.72em;margin-left:12px}.sentence .slot{max-width:88%}
+.primary,.primary:hover{background:#173cf1;color:white;border-color:transparent;padding:13px 22px}.primary:hover{background:#112cc1}
+.link{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.actions{margin-top:auto;border-top:1px solid var(--line);padding-top:24px;gap:10px}
+.grow{flex:1;min-width:150px}.status{color:var(--good);font-size:1.22em;font-weight:700}
+small,.muted,footer{color:var(--sub);font-size:.91rem}small{display:block;font-weight:400;overflow-wrap:anywhere}
+footer{padding:10px 3vw;justify-content:space-between;background:var(--soft);border-top:1px solid var(--line)}footer button{padding:3px 10px;font-size:14px}
+.art{height:150px;display:flex;align-items:center;justify-content:space-evenly;margin-bottom:24px;gap:14px}
+.pc{width:29%;height:62%;border:5px solid #133aa6;background:linear-gradient(140deg,#50bfff 47%,#2382ff 47%);border-radius:9px;position:relative}
+.pc:after{content:'';position:absolute;bottom:-12px;left:-14%;width:128%;height:10px;border-radius:2px 2px 10px 10px;background:#154ded}
+.server{width:30%;display:grid;gap:3px}.server i{height:33px;border:3px solid #65718b;border-radius:8px;background:linear-gradient(white,#b8c8e5);text-align:right;color:#1743da;padding-right:9px;font:700 19px monospace}
+.route{flex:1;text-align:center;color:var(--blue);font-size:clamp(19px,2vw,36px);letter-spacing:1px;font-weight:bold}
+dialog{width:min(680px,94vw);max-height:90vh;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:19px;padding:25px;box-shadow:0 18px 80px #0c195233}
+dialog::backdrop{background:#08153455}dialog h2{font-size:25px}dialog .row{margin:15px 0}
+.choice{display:block;width:100%;margin-top:8px;text-align:left}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{padding:18px;background:var(--soft);border:1px solid var(--line);border-radius:15px;margin:13px 0;overflow-wrap:anywhere}
+.box .row{margin:10px 0}.spread{justify-content:space-between}.page{max-width:1080px;margin:auto}
+progress{width:100%;height:18px;accent-color:#2347ff}
+label{display:block;margin:14px 0}input[type=checkbox]{accent-color:#193ff1;width:18px;height:18px;vertical-align:middle}
+@media(max-width:900px){.split,.grid{grid-template-columns:1fr}header{padding:12px 3vw;gap:8px}nav{order:3;width:100%;gap:6px;justify-content:space-between}nav button{font-size:14px;padding:9px 1px}.art{height:110px;max-width:390px}.sentence{font-size:28px}.slot{padding:10px}.row{gap:10px}section{gap:18px}.actions{margin-top:10px}.brand{width:142px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header><div class="brand" role="img" aria-label="Syncoba"></div><nav></nav><button onclick="settings()">⚙ Settings</button></header>
+<main></main><footer><span>Interactive prototype · Sample files only</span><button onclick="location.reload()">Reset demo</button></footer>
+<dialog></dialog>
+<script>
+const main=document.querySelector('main'), modal=document.querySelector('dialog')
+const operations={
+ 'back up':['backup','New and changed files go from SOURCE to TARGET.','The backup stays available.','The original stays as it was. A later backup may replace your edit.'],
+ 'copy':['copy','Make a one-time copy and keep the originals.','Your completed copy stays available.','The original stays as it was.'],
+ 'move':['move','Copy files, verify their contents, then remove the originals.','Wait for verification before removing anything.','The destination becomes your working copy.'],
+ 'sync':['sync','Changes travel in both directions.','The deletion can also remove the other copy.','Your edit travels back. If both copies changed, choose a version.'],
+ 'mirror':['mirror','Make TARGET match SOURCE. Destination-only files can be removed.','The destination copy is removed on the next mirror.','The next mirror may overwrite your edit.'],
+ 'compare':['comparison','List missing, extra and changed files without writing anything.','The comparison lists a destination-only file.','The comparison lists a difference.'],
+ 'verify':['verification','Check content against the original without modifying files.','The original is reported missing.','Different bytes cause a verification mismatch.']
+}
+const locations=[
+ ['Laptop','C:\\dev','Local · 262 GB free'],['Server','/home/demo/dev','SFTP · 428 GB free'],
+ ['Travel SSD','D:\\Archive','USB · 680 GB free'],['Cloud','Drive/Projects','Cloud · 120 GB free']]
+const schedules=['Whenever files change','Just once','Every Sunday at 10 AM','When connected']
+let page='Home',op='back up',source=0,targets=[1],schedule=0,verify=false,run=null,runs=[],example='Delete',compact=false
+const selected=()=>operations[op], nameOf=i=>locations[i][0], pathOf=i=>locations[i].slice(0,2).join(' · ')
+const repeatable=()=>['back up','sync','mirror'].includes(op)
+const complete=()=>source!==null&&targets.length>0
+const btn=(text,action,style='',disabled=false)=>`<button class="${style}" onclick="${action}" ${disabled?'disabled':''}>${text}</button>`
+function popup(title,body){
+ modal.innerHTML=`<div class="row spread"><h2 id="title">${title}</h2>${btn('Close','modal.close()')}</div>${body}`
+ modal.setAttribute('aria-labelledby','title')
+ if(!modal.open) modal.showModal()
+}
+function go(where){
+ modal.close()
+ page=where
+ document.querySelector('nav').innerHTML=['Home','Activity','Connections','History'].map(n=>btn(n,"go('"+n+"')",page===n?'active':'')).join('')
+ main.className=page==='Home'?'split':'page'
+ if(page==='Home') home()
+ if(page==='Activity') activity()
+ if(page==='Connections') connections()
+ if(page==='History') reports()
+}
+function preflight(){
+ const remote=[source,...targets].some(i=>i===1||i===3)
+ popup('Readiness checks', '<p>Sample results for '+selected()[0]+'</p><div class="box">✓ Source readable<br>'+
+ (remote?'✓ Network connected · 3 ms<br>✓ Identity confirmed<br>':'Local storage only<br>')+
+ targets.map(i=>'✓ '+nameOf(i)+' · '+(op==='compare'||op==='verify'?'Readable':'Writable')+' · '+locations[i][2]).join('<br>')+
+ '</div><p>32.4 GB selected · '+(32.4*targets.length).toFixed(1)+' GB across '+targets.length+' destinations</p>')
+}
+function home(){
+ const [noun,explain,deleted,edited]=selected()
+ const from=source===null?'your source':nameOf(source)
+ const to=targets.map(nameOf).join(' and ')||'the destination'
+ const place=(i,k)=>btn((i===null?(k<0?'Choose source':'Choose destination'):pathOf(i))+' <span>⌄</span>','picker('+k+')','slot')
+ const ready=complete()
+ main.innerHTML=`<section>
+ <div class="row sentence">I want to ${btn(op+' <span>⌄</span>','chooseOperation()','slot')}</div>
+ <div class="row sentence">${op==='sync'?'between':'from'} ${place(source,-1)}</div>
+ ${(targets.length?targets:[null]).map((id,k)=>`<div class="row sentence">${k||op==='sync'?'and':'to'} ${place(id,k)}
+ ${targets.length>1?btn('−','removeTarget('+k+')','slot'):''}
+ ${k===targets.length-1&&['copy','back up'].includes(op)&&targets.length<3?'<button class="slot" aria-label="Add another destination" onclick="picker(targets.length)">＋</button>':''}</div>`).join('')}
+ ${repeatable()?'<div class="sentence">'+btn(schedules[schedule]+' <span>⌄</span>','timing()','slot')+'</div>':''}
+ <div class="actions"><div class="grow" aria-live="polite">${ready?`<button class="status link" onclick="preflight()">✓ Ready</button><small>18,462 files · 32.4 GB</small><small>${targets.map(i=>nameOf(i)+' · '+locations[i][2].split(' · ')[1]).join('<br>')}</small>`:'Choose both locations'}</div>
+ ${btn('Options','options()')}${btn(run&&!run.done?'View activity →':'Start '+noun+' →',run&&!run.done?"go('Activity')":"start()", 'primary',!ready&&(!run||run.done))}</div></section>
+ <aside><div class="art" aria-hidden="true"><div class="pc"></div><div class="route">${['compare','verify'].includes(op)?'≟':op==='sync'?'↔':'····➜'}</div><div class="server"><i>••</i><i>••</i></div></div>
+ <h2>How ${noun} works</h2><p>${explain.replace('SOURCE',from).replace('TARGET',to)}</p>
+ <p><b>If you delete a file on ${from}</b><br>${deleted}</p><p><b>If you edit a file on ${to}</b><br>${edited}</p>
+ ${btn('Compare with '+(op==='sync'?'backup':'sync'),'compareExample()','link')}</aside>`
+}
+function chooseOperation(){
+ popup('I want to…',Object.keys(operations).map(key=>btn(key[0].toUpperCase()+key.slice(1)+'<small>'+operations[key][1].replace('SOURCE','the source').replace('TARGET','the destination')+'</small>',"selectOp('"+key+"')",'choice '+(key===op?'chosen':''))).join('')+btn('Help me choose','guide()','link'))
+}
+function guide(){
+ popup('What do you need?', ['Protect my files if I delete an original','Make a one-time duplicate','Free space after a verified copy','Work on both computers','Keep an exact replica','Find differences','Check the contents'].map((label,i)=>btn(label+'<small>'+Object.keys(operations)[i]+'</small>',"selectOp('"+Object.keys(operations)[i]+"')",'choice')).join(''))
+}
+function selectOp(key){
+ if(targets.length>1&&!['copy','back up'].includes(key)){
+  popup('Choose one destination',targets.map(i=>btn(pathOf(i),"targets=["+i+"];selectOp('"+key+"')",'choice')).join(''))
+  return
+ }
+ op=key
+ go('Home')
+}
+function removeTarget(k){targets.splice(k,1);home()}
+function picker(k,draft){
+ const picking=k<0
+ if(draft===undefined) draft=picking?source:(targets[k]??null)
+ const blocked=i=>picking?targets.includes(i):i===source||targets.some((n,j)=>n===i&&j!==k)
+ popup(picking?'Choose source':'Choose destination',`<div class="grid"><div><b>Locations</b>
+ ${locations.map(([n,path,type],i)=>btn(n+'<small>'+(blocked(i)?'Already selected':type)+'</small>','picker('+k+','+i+')','choice '+(draft===i?'chosen':''),blocked(i))).join('')}</div>
+ <div><b>Folder preview</b>${draft===null?'<p>Select a location to inspect its sample folder.</p>':'<div class="box">'+pathOf(draft)+'<hr>Projects<br>Documents<br>Photographs</div><small>All contents of this folder</small>'}</div></div>
+ <div class="row spread">${btn('Cancel','modal.close()')}${btn('Use folder',picking?'source='+draft+';go(\'Home\')':'targets['+k+']='+draft+';go(\'Home\')','primary',draft===null)}</div>`)
+}
+function timing(){popup('When should this run?',schedules.map((t,i)=>btn(t,'schedule='+i+';go(\'Home\')','choice '+(i===schedule?'chosen':''))).join(''))}
+function options(){
+ const forced=['move','verify'].includes(op)
+ if(op==='compare'){popup('Comparison options','<p>Compare relative paths, sizes and modification times. Use Verify for a content check.</p>');return}
+ popup('Transfer options',`<label><input id="verify" type="checkbox" ${forced||verify?'checked':''} ${forced?'disabled':''}> Verify file contents after transfer</label>
+ <p>${forced?'Content verification is required for this operation.':'Verification adds a read-back phase in this simulation.'}</p>
+ <div class="row">${btn('Done',(forced?'':"verify=document.querySelector('#verify').checked;")+"modal.close()",'primary')}</div>`)
+}
+function scenario(key){
+ if(example==='Delete')return operations[key][2]
+ const examples={
+ 'back up':['A new copy appears at every backup location.','The next backup updates the saved copy.'],
+ copy:['Run Copy again to include the new file.','The completed copy keeps its earlier contents.'],
+ move:['A new file stays here until you move it.','A change during transfer blocks removal until verified.'],
+ sync:['A new file appears on the other computer.','Changes propagate both ways. Simultaneous edits need review.'],
+ mirror:['The next mirror creates the copy.','The next mirror replaces the destination version.'],
+ compare:['The new file appears as source-only.','A size or time change appears in the differences.'],
+ verify:['The missing copy is flagged.','Different content fails verification.']
+ }
+ return examples[key][example==='Add'?0:1]
+}
+function compareExample(){
+ popup('What happens to notes.txt?',`<div class="row">${['Add','Edit','Delete'].map(t=>btn(t,"example='"+t+"';compareExample()",example===t?'chosen':'')).join('')}</div>`+
+ [op,op==='sync'?'back up':'sync'].map(key=>'<div class="box"><b>'+key.toUpperCase()+'</b><p>'+scenario(key)+'</p></div>').join('')+'<small>Example only · No files are changed.</small>')
+}
+function settings(){popup('Settings',`<label><input type="checkbox" ${document.body.classList.contains('dark')?'checked':''} onchange="document.body.classList.toggle('dark')"> Dark theme</label><p>Sample data resets when you reload.</p><div class="row">${btn('Try empty Home',"source=null;targets=[];go('Home')")}</div>`)}
+function connections(){
+ main.innerHTML='<section><h1>Connections</h1><div class="grid">'+locations.map(([n,path,info],i)=>`<div class="box"><h3>${n}</h3>${path}<small>${info}</small>${btn('Test connection','testLocation('+i+')','link')}</div>`).join('')+'</div>'+btn('Explore companion pairing','pairing()')+'</section>'
+}
+function testLocation(i){popup(nameOf(i),'<div class="box">✓ Sample location reachable<br>✓ Read and write available<br>'+locations[i][2]+'</div><small>Simulated checks only.</small>')}
+function pairing(){popup('Optional companion','<p>Pair a second computer to detect remote changes and verify files there. Standard access also works without pairing.</p><div class="box">Sample pairing code · 381 209</div><small>No connection is made.</small>')}
+function start(){
+ if(!complete() || (run&&!run.done))return
+ if(['mirror','move','sync'].includes(op)){
+ const warning={move:'Remove originals only after successful content verification.',mirror:'Remove 3 destination-only files from '+nameOf(targets[0])+'.',sync:'Apply changes in both directions. One file was edited on both sides.'}
+ popup('Review '+selected()[0],'<div class="box">'+warning[op]+'</div>'+ (op==='sync'?'<p>notes.txt · Choose how to resolve the conflict.</p><div class="row">'+['Keep both','Use source','Use destination'].map(t=>btn(t,"begin('"+t+"')")).join('')+'</div>':btn('Confirm '+selected()[0],'begin()','primary')))
+ }else begin()
+}
+function begin(resolution=''){
+ run={op,noun:selected()[0],source,legs:targets.map(i=>({i,p:0,state:'Running'})),verify:op!=='compare'&&(verify||['move','verify'].includes(op)),schedule,watch:repeatable()&&schedule===0,resolution,done:false}
+ if(repeatable()&&schedule>1)run.legs.forEach(l=>l.state='Scheduled')
+ go('Activity')
+}
+function change(k,state){run.legs[k].state=state;activity()}
+function finish(stopped=false){
+ run.done=true
+ run.result=stopped?'Stopped':run.watch?'Watching for changes':'Completed'
+ runs.unshift({...run,legs:run.legs.map(l=>({...l}))})
+ if(page==='Activity')activity()
+}
+function tick(){
+ if(!run||run.done)return
+ for(const [k,leg] of run.legs.entries()){
+  if(leg.state!=='Running')continue
+  leg.p=Math.min(100,leg.p+(k===0?2:1))
+  if(leg.p===100)leg.state='Complete'
+  if(page==='Activity'){
+   document.getElementById('leg'+k).value=leg.p
+   document.getElementById('phase'+k).textContent=phase(leg)
+  }
+ }
+ if(run.legs.every(l=>l.state==='Complete')){
+  finish()
+  if(page==='History')reports()
+ }else if(page==='Activity'&&run.legs.some((l,k)=>l.state==='Complete'&&document.getElementById('buttons'+k).childElementCount))activity()
+}
+function phase(l){
+ const label={compare:'Comparing',verify:'Verifying'}[run.op]||(run.verify&&l.p>=80?'Verifying':'Transferring')
+ const seconds=Math.ceil((100-l.p)/(run.legs.indexOf(l)===0?4:2))
+ return (l.state==='Running'?label:l.state)+' · '+l.p+'%'+(l.state==='Running'?' · '+seconds+'s left':'')
+}
+function activity(){
+ if(!run){main.innerHTML='<section><h1>Activity</h1><p>No transfers yet.</p>'+btn('Set up a transfer',"go('Home')")+'</section>';return}
+ main.innerHTML=`<section><div class="row spread"><h1>${run.done?run.result:'In progress'}</h1>${btn(compact?'Expand':'Compact view','compact=!compact;activity()')}</div>
+ <p>${run.op.toUpperCase()} · ${pathOf(run.source)} · 32.4 GB selected</p>
+ ${run.legs.map((l,k)=>`<div class="box"><div class="row spread"><b>${pathOf(l.i)}</b><span id="phase${k}">${phase(l)}</span></div>
+ <progress aria-label="${nameOf(l.i)} progress" id="leg${k}" max="100" value="${l.p}"></progress>
+ ${!compact&&l.state==='Running'?'<small>Accelerated demo · '+(k===0?'1.30':'0.65')+' GB/s · Sample rate</small>':''}
+ ${l.state==='Offline'?'<p>NET-01 · Progress saved. Reconnect to resume this destination.</p>':''}
+ <div class="row" id="buttons${k}">${run.done||l.state==='Complete'?'':l.state==='Running'?btn('Pause',"change("+k+",'Paused')")+btn('Simulate disconnect',"change("+k+",'Offline')",'link'):btn(({Scheduled:'Simulate trigger',Offline:'Reconnect'})[l.state]||'Resume',"change("+k+",'Running')",'primary')}</div></div>`).join('')}
+ <div class="row">${run.done?btn('View report',"go('History')",'primary')+btn('New transfer',"go('Home')"):btn('Stop run','stopRun()')+btn('Simulate completion','fastForward()','link')}</div></section>`
+}
+function fastForward(){for(const l of run.legs)if(l.state==='Running')l.p=99;tick()}
+function stopRun(){
+ popup('Stop this run?','<p>Completed copies stay available. Unfinished destinations will be marked stopped.</p><div class="row">'+btn('Keep running','modal.close()')+btn('Stop run','confirmStop()','primary')+'</div>')
+}
+function confirmStop(){
+ for(const l of run.legs)if(l.state!=='Complete')l.state='Stopped'
+ modal.close()
+ finish(true)
+}
+function reports(){
+ main.innerHTML='<section><h1>History</h1>'+(runs.length?runs.map((r,k)=>`<div class="box"><h3>${r.op.toUpperCase()} · ${r.result}</h3>
+ <p>${pathOf(r.source)} · 18,462 sample files</p>
+ ${r.legs.map(l=>'<p>'+nameOf(l.i)+' · '+l.state+' · '+l.p+'%'+(r.verify&&l.state==='Complete'?' · Content verified':'')+'</p>').join('')}
+ <small>${r.resolution}</small><div class="row">${btn('Export sample report','downloadReport('+k+')')}${btn('Repeat setup','repeatJob('+k+')')}${r.op==='back up'&&r.result!=='Stopped'?btn('Restore preview','restore()'):''}</div></div>`).join(''):'<p>Run a sample transfer to see its report.</p>')+'</section>'
+}
+function repeatJob(k){
+ const r=runs[k]
+ op=r.op;source=r.source;targets=r.legs.map(l=>l.i);schedule=r.schedule;verify=r.verify
+ go('Home')
+}
+function restore(){popup('Restore notes.txt','<p>Earlier version · 12 KB</p><div class="box">Restore as notes-restored.txt<br>Current file preserved</div><small>Preview only. No files are written.</small>')}
+function downloadReport(k){
+ const r=runs[k]
+ const data={simulation:true,...r,source:pathOf(r.source),legs:r.legs.map(l=>({...l,location:pathOf(l.i)}))}
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+ a.download='syncoba-sample.json'
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+go('Home')
+setInterval(tick,500)
+</script></html>
