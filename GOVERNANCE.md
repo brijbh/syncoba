@@ -11,7 +11,7 @@
 
 ## Current stage
 
-The desktop interface is approved for implementation planning. The current prototype simulates transfers. The [development plan](docs/DEVELOPMENT-PLAN.md) describes the proposed milestones. The maintainer still needs to approve implementation scope, licensing and contribution terms. Design feedback and documentation review are welcome.
+The desktop interface is approved for implementation planning. The current prototype simulates transfers. The [development plan](docs/DEVELOPMENT-PLAN.md) describes the proposed milestones. Syncoba Desktop and its prototype use [GPL-3.0-only](LICENSE). The maintainer still needs to approve implementation scope and contribution terms. Design feedback and documentation review are welcome.
 
 ## Credit and communication
 

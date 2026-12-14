@@ -18,7 +18,7 @@ After freeze, break work into reviewable changes linked to requirement IDs. Reco
 
 ## Distribution proposal
 
-Run isolated CI across Windows, macOS and Linux for supported targets. Test clean install, upgrade with saved jobs, interrupted migration, rollback and uninstall with optional settings removal. Preserve user data and history. Require package provenance and signature verification for automated updates. Select license and review redistributed components before release. Publishing packages, initiating real transfers and connecting personal accounts require separate authorization.
+Run isolated CI across Windows, macOS and Linux for supported targets. Test clean install, upgrade with saved jobs, interrupted migration, rollback and uninstall with optional settings removal. Preserve user data and history. Require package provenance and signature verification for automated updates. Package the [GPLv3 license](../LICENSE), make the corresponding source available for each distributed desktop build and review compatibility and notices for redistributed components before release. Publishing packages, initiating real transfers and connecting personal accounts require separate authorization.
 
 ## Engineering review
 

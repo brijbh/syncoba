@@ -21,13 +21,14 @@ Baseline · 14 December 2026 · Design review in progress
 | D15 | Regular Light, Regular Dark, Terminal White and Terminal Dark | Switch appearance in Settings without interrupting operations. |
 | D16 | UI direction frozen at prototype 0.6 | Preserve the four themes, sentence home, S-arrow, pixel wordmark and Activity C. The [design system](UI-DESIGN-SYSTEM.md) records the engineering selections for production. |
 | D17 | Brijesh Bhaskaran is the public creator and maintainer | Use the approved [author credit and contact](../AUTHORS.md) in official project materials. |
+| D18 | GNU GPL version 3 only for Syncoba Desktop and its prototype | Use [GPL-3.0-only](../LICENSE). A separate license for a future standalone engine requires a separate decision. |
 
 ## Questions for the freeze review
 
 1. Which operations, connectors and operating systems ship first? See the [proposed sequence](FEATURE-MATRIX.md).
 2. Confirm destination edits, retention limits, lost baselines, mass deletion thresholds and whole-job versus per-file removal timing for Move. See [integrity](DATA-INTEGRITY.md).
 3. Validate responsive states and confirm scheduling defaults, exclusions and the assistance level. Decide whether automatic background startup is opt-in.
-4. Choose the license, contribution terms, supported versions, update channel and signing process. Confirm the technical stack, companion scope, cloud permissions and email delivery mechanism.
+4. Choose contribution terms, supported versions, update channel and signing process. Confirm the technical stack, companion scope, cloud permissions and email delivery mechanism.
 5. Approve measurable resource limits, validation levels, test environments and release gates.
 
 Record future decisions with date, owner, affected requirement IDs, rationale and replacement decision when applicable. Silence leaves an open item pending.

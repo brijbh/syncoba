@@ -39,7 +39,7 @@ Node state tests with a minimal document stub exercised all seven operations, ge
 | Defaults | Preserve destination-only files, prompt on independent target edits, require a fresh destructive preview, and provide optional version retention with capacity checks. |
 | Operation | User-session tray with optional login startup. Explicit pause survives restart. Leave Git operations independent. |
 | Architecture | Tauri, Rust, React, TypeScript and SQLite. Evaluate connectors with disposable endpoints. |
-| License | Owner choice pending. Review redistribution requirements before release. |
+| License | [GPL-3.0-only](../LICENSE) for the desktop application and prototype. Review redistributed dependencies before release. |
 
 The home direction and brand are approved. Remaining interaction proposals require product-owner review. See the [decision register](DECISIONS.md) for the full list.
 

@@ -13,4 +13,4 @@
 
 A first-time user can predict what happens to a deleted file, select the intended locations and recognize the final result without opening documentation. A returning user can identify the last successful run and the next recovery action from Activity. A failed destination never invalidates a completed one. A large job keeps the desktop usable.
 
-Open-source distribution is agreed. License, support policy and initial platform matrix remain open. See [decisions](DECISIONS.md).
+Syncoba Desktop uses [GPL-3.0-only](../LICENSE). Support policy and the initial platform matrix remain open. See [decisions](DECISIONS.md).

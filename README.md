@@ -8,7 +8,7 @@ Syncoba is a planned open-source desktop app for moving large collections of fil
 
 Choose what you want to do in a sentence, see what will happen to your files, then start the transfer. Each destination has its own progress and recovery state.
 
-> **Design stage** · The visual design is frozen. The engineering specification is under review. There is no installable release yet. The open-source license is still to be selected.
+> **Design stage** · The visual design is frozen. The engineering specification is under review. There is no installable release yet.
 
 ![Syncoba home screen design with a backup from Laptop to Server](docs/assets/home.png)
 
@@ -31,6 +31,10 @@ Read the [product requirements](docs/PRD.md), then review the [open decisions](d
 | Engineering | [Architecture](docs/ARCHITECTURE.md) · [Transfer engine](docs/TRANSFER-ENGINE.md) · [Data integrity](docs/DATA-INTEGRITY.md) · [Security](docs/SECURITY.md) |
 | Quality | [Errors and recovery](docs/ERROR-CATALOG.md) · [Performance](docs/PERFORMANCE.md) · [Acceptance tests](docs/ACCEPTANCE-TESTS.md) |
 | Delivery | [Development plan](docs/DEVELOPMENT-PLAN.md) · [Agent instructions](AGENTS.md) |
+
+## License
+
+Syncoba Desktop and the interactive prototype are licensed under the [GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`). Third-party components retain their own licenses.
 
 ## Project and community
 
