@@ -1,6 +1,6 @@
 # Decision register
 
-Baseline · 14 December 2026 · Design review in progress
+Baseline · 14 December 2026 · v0.1 implementation approved
 
 | ID | Agreed direction | Consequence |
 |---|---|---|
@@ -24,8 +24,9 @@ Baseline · 14 December 2026 · Design review in progress
 | D18 | GNU GPL version 3 only for Syncoba Desktop and its prototype | Use [GPL-3.0-only](../LICENSE). A separate license for a future standalone engine requires a separate decision. |
 | D19 | Type MOVE for every move | Require explicit review of all local and external paths. Invalidate approval when the plan changes. |
 | D20 | Copy, Move and Sync support 1→1, 1→N and N→1 | Use distinct subfolders for consolidation. Many-to-many stays outside scope. |
+| D21 | Owner authorized autonomous v0.1 engineering on 14 December 2026 | Use the approved Rust/Tauri stack and Windows-first scope in [development status](../DEVELOPMENT-STATUS.md). Real user data and publication need separate authorization. |
 
-## Questions for the freeze review
+## Remaining release decisions
 
 1. Which operations, connectors and operating systems ship first? See the [proposed sequence](FEATURE-MATRIX.md).
 2. Confirm destination edits, retention limits, lost baselines, mass deletion thresholds and whole-job versus per-file removal timing for Move. See [integrity](DATA-INTEGRITY.md).

@@ -1,6 +1,6 @@
 # Working on Syncoba
 
-Read [the decision register](docs/DECISIONS.md), [requirements](docs/PRD.md) and [development plan](docs/DEVELOPMENT-PLAN.md) first. Current scope is documentation and design. Wait for product-owner approval of the baseline before application implementation.
+Read [the decision register](docs/DECISIONS.md), [requirements](docs/PRD.md) and [development plan](docs/DEVELOPMENT-PLAN.md) first. The product owner approved autonomous v0.1 implementation on 14 December 2026. See DEVELOPMENT-STATUS.md for scope and evidence.
 
 - Keep approved decisions distinct from proposals. Update matching acceptance cases when requirements change.
 - Use disposable local roots, test credentials and synthetic data. Keep personal paths, hostnames, identifiers, secrets and real transfer reports out of commits.

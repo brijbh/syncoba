@@ -1,6 +1,6 @@
 # Development plan and release gates
 
-Current phase — design and specification. The owner approves the product baseline before autonomous application implementation.
+The owner authorized v0.1 engineering on 14 December 2026. See [development status](../DEVELOPMENT-STATUS.md).
 
 | Milestone | Deliverable | Exit evidence |
 |---|---|---|
