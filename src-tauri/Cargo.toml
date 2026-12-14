@@ -1,0 +1,15 @@
+[package]
+name = "syncoba"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = {version="2",features=["tray-icon"]}
+tauri-plugin-dialog = "2"
+syncoba-engine = {path="../engine"}
+serde_json = "1"
+serde = {version="1",features=["derive"]}
