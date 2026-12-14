@@ -32,3 +32,7 @@ Prototype with synthetic data. Review loading, empty, offline, error, keyboard, 
 ## Activity review 0.3
 
 Show one aggregate progress ring and one independently controlled panel per destination for Copy and Back up. Use a labeled Add destination action and expose cloud setup from either picker. Move replaces the ring with two labeled containers tracking verified removals and verified arrivals. Retain numeric amounts for accessibility, honor reduced motion and show the consequence of stopping before removal. See [prototype scenarios](PROTOTYPE.md).
+
+## Activity comparison 0.4 · pending selection
+
+Evaluate three alternatives to the ring and containers. A uses 100 squares per location, B uses a stream between percentage indicators, and C combines the grid and stream. Blue denotes selected source data and green denotes destination progress. The grid shows selected data rather than physical capacity. Move counts only verified moves. Compare identical checkpoints using the [interactive review](PROTOTYPE.md). The initial C selection is a preview default.
