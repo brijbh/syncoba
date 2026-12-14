@@ -13,6 +13,7 @@ Baseline · 14 December 2026 · Design review in progress
 | D07 | Automatic checks, resume, optional verification and reporting | Start only after authorization and required checks. |
 | D08 | Optional companion and open-source distribution | Support useful operation without installing a companion. |
 | D09 | Freeze product and UX before autonomous implementation | Owner reviews the prototype and specifications, then tests the resulting build. |
+| D10 | Activity Option C approved with totals and curved branches | Combine pixel grids and particle streams. Count selected bytes, files and folders once across all destinations. |
 
 ## Questions for the freeze review
 

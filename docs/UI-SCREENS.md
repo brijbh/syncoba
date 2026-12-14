@@ -29,10 +29,8 @@ Prototype with synthetic data. Review loading, empty, offline, error, keyboard, 
 
 [Explore the clickable prototype and review coverage](PROTOTYPE.md). The remaining screens are proposals for review.
 
-## Activity review 0.3
+## Approved Activity · Option C
 
-Show one aggregate progress ring and one independently controlled panel per destination for Copy and Back up. Use a labeled Add destination action and expose cloud setup from either picker. Move replaces the ring with two labeled containers tracking verified removals and verified arrivals. Retain numeric amounts for accessibility, honor reduced motion and show the consequence of stopping before removal. See [prototype scenarios](PROTOTYPE.md).
+Show the unique selected size, file count and folder count above the animation. Use a single blue source matrix, a shared junction and curved arrows ending at green destination matrices. Each 10 × 10 grid represents the selected dataset. Report a percentage and rate or connection state next to each destination.
 
-## Activity comparison 0.4 · pending selection
-
-Evaluate three alternatives to the ring and containers. A uses 100 squares per location, B uses a stream between percentage indicators, and C combines the grid and stream. Blue denotes selected source data and green denotes destination progress. The grid shows selected data rather than physical capacity. Move counts only verified moves. Compare identical checkpoints using the [interactive review](PROTOTYPE.md). The initial C selection is a preview default.
+Copy and Back up keep the source full. Move reduces the source only after verified delivery. Pause freezes a branch, disconnection marks it with an amber dashed line, and completion stops its particles. Other destinations proceed independently. Preserve numeric progress and respect reduced-motion preferences. See [interactive preview](PROTOTYPE.md).

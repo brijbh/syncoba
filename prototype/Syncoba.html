@@ -55,46 +55,45 @@ label{display:block;margin:14px 0}input[type=checkbox]{accent-color:#193ff1;widt
 #targetFill{background:linear-gradient(#4adac0,#00856c)}
 .arrow{font-size:48px;color:var(--blue)}
 @media(prefers-reduced-motion:reduce){.vessel div{transition:none}}
-.review{max-width:1180px;margin:auto}
-.review section{padding-top:28px;gap:20px}
-.switcher{display:flex;gap:5px;padding:5px;border-radius:14px;background:var(--soft);border:1px solid var(--line);flex-wrap:wrap}
-.switcher button{flex:1;border:1px solid transparent;background:transparent;padding:10px;white-space:nowrap}
-.switcher [aria-pressed=true]{background:var(--bg);border-color:var(--line);color:var(--blue);box-shadow:0 2px 5px #1425580d}
-.map{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--soft);font-variant-numeric:tabular-nums}
-.maphead{padding:16px 24px;background:var(--bg);border-bottom:1px solid var(--line)}
-.bigpct{font-size:32px;letter-spacing:-1px;color:var(--blue)}
-.branches{display:grid;grid-template-columns:28% 1fr 28%;padding:24px 3%;gap:12px 0;align-items:center}
-.endpoint{text-align:center;min-width:0;overflow-wrap:anywhere}
-.endpoint strong{display:block;font-size:1.1em;margin-top:10px}
-.endpoint small{font-size:.89rem}
-.tiles{margin:auto;display:grid;grid-template-columns:repeat(10,1fr);width:min(100%,158px);gap:3px;aspect-ratio:1}
-.multi .tiles{width:min(100%,95px);gap:2px}
-.tiles i{background:var(--line);border-radius:18%}
-.tiles i.on{background:var(--blue)}
-.received .tiles i.on{background:var(--good)}
-.drive{position:relative;width:min(94%,144px);height:82px;border:3px solid var(--blue);border-radius:16px;background:var(--bg);margin:auto;overflow:hidden}
-.drive i{position:absolute;inset:auto 0 0;background:var(--tint);transition:height .4s}
-.drive b{position:absolute;inset:0;display:grid;place-items:center;font-size:24px;color:var(--blue)}
-.lane{min-width:0;position:relative;text-align:center;padding:10px 0}
-.track{position:relative;background:var(--line);height:2px;margin:22px 5%;color:var(--blue)}
-.track:after{content:"";position:absolute;right:0;top:-5px;width:10px;height:10px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg)}
-.track i{position:absolute;left:0;top:-3px;width:8px;height:8px;background:currentColor;border-radius:2px;animation:send var(--speed) linear infinite;animation-delay:var(--delay)}
-.track i:nth-child(even){top:-10px;opacity:.75}
-.track i:nth-child(3n){top:5px;opacity:.55}
-@keyframes send{from{left:0;opacity:0}15%,85%{opacity:1}to{left:96%;opacity:0}}
-.lane:not(.running) i{animation-play-state:paused}
-.lane.complete i,.lane.stopped i,.lane.scheduled i{display:none}
-.lane.offline .track{color:#c97e16;background:repeating-linear-gradient(to right,currentColor 0 5px,transparent 5px 12px)}
-.lane.complete .track{color:var(--good);background:currentColor}
-.mapfoot{padding:14px 22px;border-top:1px solid var(--line);color:var(--sub);font-size:.91rem}
-.scrub{width:100%;padding:0;accent-color:var(--blue);cursor:pointer}
+.review{max-width:1140px;margin:auto}
+.review section{padding-top:26px;gap:20px}
 .review label{margin:0}
-.review .row{gap:12px}
-@media(max-width:600px){.branches{grid-template-columns:31% 1fr 31%;font-size:14px}.tiles{gap:1px}.endpoint small,.lane small{font-size:12px}.track i{width:5px;height:5px}.drive b{font-size:19px}.maphead{padding:12px}.switcher button{font-size:14px}}
-@media(prefers-reduced-motion:reduce){.track i{animation:none;left:var(--position)}}
+.scrub{flex:1;min-width:100px;padding:0;accent-color:var(--blue)}
+.map{font-variant-numeric:tabular-nums;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.metrics{display:grid;grid-template-columns:1.3fr 1fr 1fr;padding:20px 0;border-bottom:1px solid var(--line)}
+.metrics div{padding:0 2vw}
+.metrics div+div{border-left:1px solid var(--line)}
+.metrics span{display:block;font-size:clamp(13px,1.5vw,18px);color:var(--sub)}
+.metrics b{font-size:clamp(19px,3vw,36px);letter-spacing:-.04em}
+.network{display:grid;grid-template-columns:24% 41% 35%;align-items:center;background:linear-gradient(120deg,#eef9ff,#dff4ff);padding:24px 3%;--link:#164cf6;--fill:#09974d;--empty:#c6d8e4}
+.dark .network{background:#18233c;--link:#85abff;--fill:#50d696;--empty:#384867}
+.origin{display:grid;justify-items:center;gap:10px;font-size:clamp(14px,2vw,24px);text-align:center;overflow-wrap:anywhere}
+.origin strong{font-size:1.08em}
+.tiles{display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(10,1fr);gap:clamp(1px,.24vw,3px);aspect-ratio:1;width:100%}
+.tiles i{border-radius:18%;background:var(--empty)}
+.tiles i.on{background:var(--link)}
+.targets{display:grid;grid-auto-rows:1fr;gap:0}
+.target{display:grid;grid-template-columns:43% 1fr;align-items:center;gap:8%;padding:12px 0}
+.target .tiles i.on{background:var(--fill)}
+.target strong,.target span{display:block;overflow-wrap:anywhere;font-size:clamp(13px,1.6vw,19px)}
+.target b{font-size:clamp(19px,2.75vw,32px);color:var(--fill)}
+.target span{font-size:clamp(12px,1.5vw,17px)}
+.wires{position:relative;align-self:stretch;color:var(--link)}
+.wires svg{position:absolute;width:100%;height:100%;overflow:visible}
+.wire{fill:none;stroke:currentColor;stroke-width:2.5;vector-effect:non-scaling-stroke}
+.packets{stroke-width:6;stroke-dasharray:6 30;animation:stream 1s linear infinite;animation-duration:var(--duration);transform:translateY(var(--lift))}
+@keyframes stream{to{stroke-dashoffset:-36}}
+.paused .packets{animation-play-state:paused}
+.offline{color:#bc6c06}.offline .wire{stroke-dasharray:5 5}
+.complete{color:var(--fill)}
+.offline .packets,.complete .packets,.stopped .packets,.scheduled .packets{display:none}
+.joint{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--link);left:15%;top:50%;transform:translate(-50%,-50%)}
+.mapfoot{padding:12px 20px;font-size:15px;color:var(--sub)}
+@media(prefers-reduced-motion:reduce){.packets{animation:none}}
+@media(max-width:600px){.network{grid-template-columns:23% 29% 48%;padding:16px 3%}.target{gap:5%}.packets{stroke-width:4;stroke-dasharray:4 14}.joint{width:8px;height:8px}.review select{font-size:14px}}
 </style>
 <header><div class="brand" role="img" aria-label="Syncoba"></div><nav></nav><button onclick="settings()">⚙ Settings</button></header>
-<main></main><footer><button onclick="go('Review')">Compare A / B / C</button><span>Interactive prototype · Sample files only</span><button onclick="location.reload()">Reset demo</button></footer>
+<main></main><footer><button onclick="go('Review')">Activity preview</button><span>Interactive prototype · Sample files only</span><button onclick="location.reload()">Reset demo</button></footer>
 <dialog></dialog>
 <script>
 const main=document.querySelector('main'), modal=document.querySelector('dialog')
@@ -263,10 +262,10 @@ function tick(){
   if(leg.p===100)leg.state='Complete'
   if(page==='Activity'){
    document.getElementById('leg'+k).value=leg.p
-   refreshSummary()
    document.getElementById('phase'+k).textContent=phase(leg)
   }
  }
+ if(page==='Activity')refreshSummary()
  if(run.legs.every(l=>l.state==='Complete')){
   finish()
   if(page==='History')reports()
@@ -290,7 +289,7 @@ function totals(){
 }
 function useFlow(){return ['copy','move','back up'].includes(run.op)}
 function visual(){
- if(useFlow())return switcher()+flow(run)
+ if(useFlow())return flow(run)
  return `<div class="overview row"><div class="dial" id="dial"><b id="percent"></b></div>
  <div class="grow"><small>Overall progress</small><h2 id="amount"></h2><p id="estimate"></p>
  <small>${run.legs.length} destination${run.legs.length>1?'s':''} · 32.4 GB selected</small></div></div>`
@@ -307,7 +306,7 @@ function refreshSummary(){
 }
 function activity(){
  if(!run){go('Review');return}
- main.innerHTML=`<section><div class="row spread"><h1>${run.done?run.result:run.legs.some(l=>l.state==='Running')?'In progress':'Waiting'}</h1>${btn(compact?'Expand':'Compact view','compact=!compact;activity()')}</div>
+ main.innerHTML=`<section><div class="row spread"><h1>${run.done?run.result:run.legs.some(l=>l.state==='Running')?(useFlow()?chartTitle(run):'In progress'):'Waiting'}</h1>${btn(compact?'Expand':'Compact view','compact=!compact;activity()')}</div>
  <p>${run.op.toUpperCase()} · ${pathOf(run.source)}</p>
  ${compact?'':visual()}<div class="legs">
  ${run.legs.map((l,k)=>`<div class="box"><div class="row spread"><b>${pathOf(l.i)}</b><span id="phase${k}">${phase(l)}</span></div>
@@ -362,87 +361,88 @@ function downloadReport(k){
  modal.close()
  setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
-const concepts=['A · Pixel grids','B · Particle stream','C · Combined']
-let concept=2
-let sampleMode='copy'
+let sampleMode='back up'
 let checkpoint=65
-let playing=false
-function switcher(){
- return '<div class="switcher" role="group" aria-label="Activity design">'+concepts.map((title,index)=>
-  `<button aria-pressed="${concept===index}" onclick="setConcept(${index})">${title}</button>`).join('')+'</div>'
-}
-function setConcept(index){
- concept=index
- if(page==='Review')review()
- else activity()
- document.querySelectorAll('.switcher button')[index].focus()
-}
+let playing=!window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const sampleRates=[112,340,12]
 function sample(){
- const many=sampleMode==='multiple'
- const ids=many?[1,2,3]:[1]
- const fractions=many?[checkpoint,checkpoint+Math.min(checkpoint,100-checkpoint)*.6,checkpoint-Math.min(checkpoint,100-checkpoint)*.6]:[checkpoint]
- return {source:0,op:many?'back up':sampleMode,done:checkpoint===100,legs:ids.map((i,k)=>({
-  i,p:fractions[k],state:checkpoint===100?'Complete':playing?'Running':'Paused'
- }))}
+ const initial=[78,92,25]
+ const ids=sampleMode==='back up'?[1,2,3]:[1]
+ const legs=ids.map((i,k)=>{
+  const level=initial[k]
+  const value=checkpoint<=65?level*checkpoint/65:Math.min(100,level+(100-level)*(checkpoint-65)/[17,6,35][k])
+  const p=ids.length===1?checkpoint:Math.round(value)
+  return {i,p,state:p===100?'Complete':playing?'Running':'Paused'}
+ })
+ return {source:0,op:sampleMode,legs,preview:true}
 }
-function endpoint(id,title,received=false){
- const tiles=concept===1?'<div class="drive"><i></i><b></b></div>':'<div class="tiles">'+('<i></i>'.repeat(100))+'</div>'
- return `<div class="endpoint ${received?'received':''}" id="${id}"><div aria-hidden="true">${tiles}</div><strong>${title}</strong><small></small></div>`
+function chartTitle(job){
+ const action={'copy':'Copying','back up':'Backing up','move':'Moving'}[job.op]
+ return action+' to '+(job.legs.length===1?nameOf(job.legs[0].i):job.legs.length+' destinations')
+}
+function grid(id){
+ return `<div class="tiles" aria-hidden="true" id="${id}">${'<i></i>'.repeat(100)}</div>`
+}
+function branch(k,count){
+ const y=100*(k+.5)/count
+ const path=`M 15 50 C 32 50 34 ${y} 60 ${y} H 95`
+ const dy=Math.min(5,5/count)
+ return `<g id="wire${k}" style="--lift:-${4/count}px">
+  <path class="wire" d="${path}"/>
+  <path class="wire packets" d="${path}"/>
+  <path fill="currentColor" d="M 94 ${y-dy} L 99 ${y} L 94 ${y+dy} Z"/>
+ </g>`
 }
 function flow(job){
- const multi=job.legs.length>1
- const move=job.op==='move'
- const description=move?'The source decreases only after each file is verified and moved.':job.op==='back up'?'The source stays intact. Each destination progresses independently.':'The originals stay in place as copies arrive.'
- const hint=concept===1?'Particles show activity.':'Each square represents 1% of the selected data.'
- return `<div class="map ${multi?'multi':''}">
- <div class="maphead row spread"><strong>${job.op.toUpperCase()} · 32.4 GB selected</strong><b class="bigpct" id="overall"></b></div>
- <div class="branches"><div style="grid-row:1/span ${job.legs.length}">${endpoint('origin',nameOf(job.source))}</div>
- ${job.legs.map((leg,k)=>{
- const particles=concept===0?'':Array.from({length:9},(_,j)=>`<i style="--delay:-${(j*.43).toFixed(2)}s;--position:${j*10}%"></i>`).join('')
- return `<div class="lane" id="lane${k}"><b></b><div class="track">${particles}</div><small></small></div>${endpoint('end'+k,nameOf(leg.i),true)}`
- }).join('')}</div><div class="mapfoot">${description} ${hint}</div></div>`
+ const note=job.op==='move'?'Originals leave the source only after each copy is verified.':'Originals stay on the source. Each grid represents the selected 32.4 GB.'
+ return `<div class="map">
+ <div class="metrics"><div><span>Total to ${job.op}</span><b>32.4 GB</b></div>
+ <div><span>Files</span><b>18,462</b></div><div><span>Folders</span><b>1,284</b></div></div>
+ <div class="network">
+ <div class="origin"><strong>${nameOf(job.source)}</strong>${grid('originGrid')}<b id="leftAmount"></b></div>
+ <div class="wires" aria-hidden="true">
+ <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="wire" d="M 0 50 H 15"/>
+ ${job.legs.map((_,k)=>branch(k,job.legs.length)).join('')}</svg><i class="joint"></i></div>
+ <div class="targets">${job.legs.map((leg,k)=>`<div class="target">${grid('grid'+k)}
+ <div><strong>${nameOf(leg.i)}</strong><b id="pct${k}"></b><span id="rate${k}"></span></div></div>`).join('')}</div>
+ </div><div class="mapfoot">${note}</div></div>`
 }
-function paintEndpoint(id,pct,word){
+function fillGrid(id,value){
  const node=document.getElementById(id)
- if(concept===1){
-  node.querySelector('i').style.height=pct+'%'
-  node.querySelector('b').textContent=Math.floor(pct)+'%'
- }else{
-  const cells=node.querySelectorAll('i')
-  const count=Math.floor(pct)
-  if(node.dataset.count!==String(count)){
-   cells.forEach((cell,index)=>cell.classList.toggle('on',index<count))
-   node.dataset.count=count
-  }
- }
- node.querySelector('small').textContent=(pct*.324).toFixed(1)+' GB '+word
+ const count=Math.floor(value)
+ if(node.dataset.count===String(count))return
+ node.querySelectorAll('i').forEach((cell,index)=>{
+  const fromBottom=(9-Math.floor(index/10))*10+index%10
+  cell.classList.toggle('on',fromBottom<count)
+ })
+ node.dataset.count=count
 }
 function paintFlow(job){
- const avg=job.legs.reduce((sum,leg)=>sum+leg.p,0)/job.legs.length
- document.getElementById('overall').textContent=Math.floor(avg)+'%'
- const move=job.op==='move'
- paintEndpoint('origin',move?100-avg:100,move?'left':'selected')
+ const left=job.op==='move'?100-job.legs[0].p:100
+ fillGrid('originGrid',left)
+ document.getElementById('leftAmount').textContent=(left*.324).toFixed(1)+' GB'
  job.legs.forEach((leg,k)=>{
-  const lane=document.getElementById('lane'+k)
-  lane.className='lane '+leg.state.toLowerCase()
-  const speed=page==='Review'?(checkpoint<50?[1,.72,1.7]:[1,1.7,.72])[k]:2/step(leg)
-  lane.style.setProperty('--speed',speed+'s')
-  lane.querySelector('b').textContent=Math.floor(leg.p)+'%'
-  lane.querySelector('small').textContent=leg.state==='Running'?(move?'Moving':'Copying'):leg.state
-  paintEndpoint('end'+k,leg.p,move?'moved':'copied')
+  const rate=job.preview?sampleRates[k]:Math.round(step(leg)*648)
+  const wire=document.getElementById('wire'+k)
+  const verifying=job.verify&&job.op!=='move'&&leg.p>=80&&leg.state==='Running'
+  wire.setAttribute('class',verifying?'paused':leg.state.toLowerCase())
+  wire.style.setProperty('--duration',Math.max(.28,1.8/Math.sqrt(rate/12))+'s')
+  fillGrid('grid'+k,leg.p)
+  document.getElementById('pct'+k).textContent=leg.p+'%'
+  const showRate=leg.state==='Running'||(job.preview&&leg.state==='Paused')
+  document.getElementById('rate'+k).textContent=verifying?'Verifying':showRate?rate+' MB/s':leg.state
  })
 }
 function review(){
- main.innerHTML=`<section><div class="row spread"><h1>Activity preview</h1>${btn('Back to Home',"go('Home')")}</div>
- ${switcher()}
- <div class="row spread"><label>Operation <select onchange="sampleMode=this.value;review()">
- ${[['copy','Copy'],['move','Move'],['multiple','Backup · 3 destinations']].map(([value,label])=>`<option value="${value}" ${sampleMode===value?'selected':''}>${label}</option>`).join('')}</select></label>
- <small>Sample transfer · Same progress across all three views</small></div>
- ${flow(sample())}
- <div class="row">${btn(playing?'Pause':checkpoint===100?'Replay':'Play','togglePlay()','primary')}
- <input class="scrub grow" style="width:auto" type="range" aria-label="Transfer progress" min="0" max="100" value="${checkpoint}" oninput="seek(Number(this.value))">
- ${btn('Reset to 65%','seek(65)')}</div></section>`
- paintFlow(sample())
+ const job=sample()
+ main.innerHTML=`<section><div class="row spread"><h1>${chartTitle(job)}</h1>${btn('Back to Home',"go('Home')")}</div>
+ ${flow(job)}
+ <div class="row"><label>Preview <select onchange="sampleMode=this.value;review()">
+ ${[['back up','Backup · 3 destinations'],['copy','Copy'],['move','Move']].map(([value,label])=>`<option value="${value}" ${sampleMode===value?'selected':''}>${label}</option>`).join('')}</select></label>
+ ${btn(playing?'Pause':checkpoint===100?'Replay':'Play','togglePlay()','primary')}
+ <input class="scrub" type="range" aria-label="Preview timeline" min="0" max="100" value="${checkpoint}" oninput="seek(Number(this.value))">
+ ${btn('Reset preview','seek(65)')}</div><small>Accelerated simulation · Rates show sample speeds at the selected point.</small></section>`
+ paintFlow(job)
 }
 function seek(value){
  checkpoint=value
@@ -458,12 +458,10 @@ function togglePlay(){
 }
 setInterval(()=>{
  if(page!=='Review'||!playing)return
- checkpoint++
- if(checkpoint>=100){seek(100);return}
+ if(++checkpoint>=100){seek(100);return}
  document.querySelector('.scrub').value=checkpoint
  paintFlow(sample())
-},350)
-
+},450)
 go('Review')
 setInterval(tick,500)
 </script></html>
