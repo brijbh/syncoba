@@ -28,3 +28,7 @@ Public mockup with sample locations and illustrative counts. The approved decisi
 Prototype with synthetic data. Review loading, empty, offline, error, keyboard, narrow window and dark states before freezing the screen set.
 
 [Explore the clickable prototype and review coverage](PROTOTYPE.md). The remaining screens are proposals for review.
+
+## Activity review 0.3
+
+Show one aggregate progress ring and one independently controlled panel per destination for Copy and Back up. Use a labeled Add destination action and expose cloud setup from either picker. Move replaces the ring with two labeled containers tracking verified removals and verified arrivals. Retain numeric amounts for accessibility, honor reduced motion and show the consequence of stopping before removal. See [prototype scenarios](PROTOTYPE.md).

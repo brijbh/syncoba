@@ -43,6 +43,18 @@ progress{width:100%;height:18px;accent-color:#2347ff}
 label{display:block;margin:14px 0}input[type=checkbox]{accent-color:#193ff1;width:18px;height:18px;vertical-align:middle}
 @media(max-width:900px){.split,.grid{grid-template-columns:1fr}header{padding:12px 3vw;gap:8px}nav{order:3;width:100%;gap:6px;justify-content:space-between}nav button{font-size:14px;padding:9px 1px}.art{height:110px;max-width:390px}.sentence{font-size:28px}.slot{padding:10px}.row{gap:10px}section{gap:18px}.actions{margin-top:10px}.brand{width:142px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.overview{background:linear-gradient(115deg,var(--tint),var(--soft));border-radius:24px;padding:28px;gap:32px;font-variant-numeric:tabular-nums}
+.overview h2{margin:7px 0}.overview p{margin:6px 0;color:var(--sub)}
+.dial{display:grid;place-items:center;width:140px;height:140px;border-radius:50%;background:conic-gradient(var(--blue) var(--fill,0%),var(--line) 0)}
+.dial b{background:var(--bg);border-radius:50%;width:118px;height:118px;display:grid;place-items:center;font-size:32px}
+.legs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.legs .box{margin:0;background:var(--bg);box-shadow:0 6px 18px #21459b0b}
+.buckets{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;text-align:center;gap:12px;overflow-wrap:anywhere}
+.vessel{position:relative;overflow:hidden;background:var(--bg);height:132px;border:3px solid var(--blue);border-top:0;border-radius:0 0 22px 22px;max-width:150px;margin:14px auto}
+.vessel div{position:absolute;inset:auto 0 0;background:linear-gradient(#6dbafa,#2145f4);transition:height .48s linear}
+#targetFill{background:linear-gradient(#4adac0,#00856c)}
+.arrow{font-size:48px;color:var(--blue)}
+@media(prefers-reduced-motion:reduce){.vessel div{transition:none}}
 </style>
 <header><div class="brand" role="img" aria-label="Syncoba"></div><nav></nav><button onclick="settings()">⚙ Settings</button></header>
 <main></main><footer><span>Interactive prototype · Sample files only</span><button onclick="location.reload()">Reset demo</button></footer>
@@ -60,7 +72,25 @@ const operations={
 }
 const locations=[
  ['Laptop','C:\\dev','Local · 262 GB free'],['Server','/home/demo/dev','SFTP · 428 GB free'],
- ['Travel SSD','D:\\Archive','USB · 680 GB free'],['Cloud','Drive/Projects','Cloud · 120 GB free']]
+ ['Travel SSD','D:\\Archive','USB · 680 GB free'],['Google Drive','My Drive/Projects','Cloud · 120 GB free']]
+const providers=['Google Drive','OneDrive','Dropbox','Amazon S3']
+const connectedCount=()=>locations.length-3
+function cloud(k=null){
+ popup('Add cloud storage','<p>Choose a provider to explore a simulated connection. No account or password is needed.</p>'+
+ providers.map((provider,id)=>{
+  const saved=locations.some(l=>l[0]===provider)
+  return btn(provider+'<small>'+(saved?'Connected · Demo account':'Preview connection')+'</small>','authorize('+id+','+k+')','choice',saved)
+ }).join(''))
+}
+function authorize(id,k){
+ const provider=providers[id]
+ popup('Connect '+provider,'<div class="box"><b>Demo account</b><p>'+provider+' / Projects</p></div><p>Syncoba would request access to read and write in this folder. Removing files requires a separate operation review.</p><div class="row">'+btn('Cancel','cloud('+k+')')+btn('Connect demo folder','saveCloud('+id+','+k+')','primary')+'</div>')
+}
+function saveCloud(id,k){
+ const i=locations.push([providers[id],'Projects','Cloud · 150 GB free'])-1
+ if(k===null)go('Connections')
+ else picker(k,i)
+}
 const schedules=['Whenever files change','Just once','Every Sunday at 10 AM','When connected']
 let page='Home',op='back up',source=0,targets=[1],schedule=0,verify=false,run=null,runs=[],example='Delete',compact=false
 const selected=()=>operations[op], nameOf=i=>locations[i][0], pathOf=i=>locations[i].slice(0,2).join(' · ')
@@ -83,7 +113,7 @@ function go(where){
  if(page==='History') reports()
 }
 function preflight(){
- const remote=[source,...targets].some(i=>i===1||i===3)
+ const remote=[source,...targets].some(i=>i===1||i>=3)
  popup('Readiness checks', '<p>Sample results for '+selected()[0]+'</p><div class="box">✓ Source readable<br>'+
  (remote?'✓ Network connected · 3 ms<br>✓ Identity confirmed<br>':'Local storage only<br>')+
  targets.map(i=>'✓ '+nameOf(i)+' · '+(op==='compare'||op==='verify'?'Readable':'Writable')+' · '+locations[i][2]).join('<br>')+
@@ -100,7 +130,7 @@ function home(){
  <div class="row sentence">${op==='sync'?'between':'from'} ${place(source,-1)}</div>
  ${(targets.length?targets:[null]).map((id,k)=>`<div class="row sentence">${k||op==='sync'?'and':'to'} ${place(id,k)}
  ${targets.length>1?btn('−','removeTarget('+k+')','slot'):''}
- ${k===targets.length-1&&['copy','back up'].includes(op)&&targets.length<3?'<button class="slot" aria-label="Add another destination" onclick="picker(targets.length)">＋</button>':''}</div>`).join('')}
+ ${k===targets.length-1&&['copy','back up'].includes(op)&&targets.length<locations.length-1+providers.length-connectedCount()?'<button class="slot" aria-label="Add another destination" onclick="picker(targets.length)" style="font-size:17px">＋ Add destination</button>':''}</div>`).join('')}
  ${repeatable()?'<div class="sentence">'+btn(schedules[schedule]+' <span>⌄</span>','timing()','slot')+'</div>':''}
  <div class="actions"><div class="grow" aria-live="polite">${ready?`<button class="status link" onclick="preflight()">✓ Ready</button><small>18,462 files · 32.4 GB</small><small>${targets.map(i=>nameOf(i)+' · '+locations[i][2].split(' · ')[1]).join('<br>')}</small>`:'Choose both locations'}</div>
  ${btn('Options','options()')}${btn(run&&!run.done?'View activity →':'Start '+noun+' →',run&&!run.done?"go('Activity')":"start()", 'primary',!ready&&(!run||run.done))}</div></section>
@@ -128,7 +158,7 @@ function picker(k,draft){
  const picking=k<0
  if(draft===undefined) draft=picking?source:(targets[k]??null)
  const blocked=i=>picking?targets.includes(i):i===source||targets.some((n,j)=>n===i&&j!==k)
- popup(picking?'Choose source':'Choose destination',`<div class="grid"><div><b>Locations</b>
+ popup(picking?'Choose source':'Choose destination',`<div class="grid"><div><b>Locations</b><br>${btn('＋ Connect cloud storage','cloud('+k+')','link')}
  ${locations.map(([n,path,type],i)=>btn(n+'<small>'+(blocked(i)?'Already selected':type)+'</small>','picker('+k+','+i+')','choice '+(draft===i?'chosen':''),blocked(i))).join('')}</div>
  <div><b>Folder preview</b>${draft===null?'<p>Select a location to inspect its sample folder.</p>':'<div class="box">'+pathOf(draft)+'<hr>Projects<br>Documents<br>Photographs</div><small>All contents of this folder</small>'}</div></div>
  <div class="row spread">${btn('Cancel','modal.close()')}${btn('Use folder',picking?'source='+draft+';go(\'Home\')':'targets['+k+']='+draft+';go(\'Home\')','primary',draft===null)}</div>`)
@@ -160,24 +190,25 @@ function compareExample(){
 }
 function settings(){popup('Settings',`<label><input type="checkbox" ${document.body.classList.contains('dark')?'checked':''} onchange="document.body.classList.toggle('dark')"> Dark theme</label><p>Sample data resets when you reload.</p><div class="row">${btn('Try empty Home',"source=null;targets=[];go('Home')")}</div>`)}
 function connections(){
- main.innerHTML='<section><h1>Connections</h1><div class="grid">'+locations.map(([n,path,info],i)=>`<div class="box"><h3>${n}</h3>${path}<small>${info}</small>${btn('Test connection','testLocation('+i+')','link')}</div>`).join('')+'</div>'+btn('Explore companion pairing','pairing()')+'</section>'
+ main.innerHTML='<section><div class="row spread"><h1>Connections</h1><button class="primary" onclick="cloud()">＋ Connect cloud storage</button></div><div class="grid">'+locations.map(([n,path,info],i)=>`<div class="box"><h3>${n}</h3>${path}<small>${info}</small>${btn('Test connection','testLocation('+i+')','link')}</div>`).join('')+'</div>'+btn('Explore companion pairing','pairing()')+'</section>'
 }
 function testLocation(i){popup(nameOf(i),'<div class="box">✓ Sample location reachable<br>✓ Read and write available<br>'+locations[i][2]+'</div><small>Simulated checks only.</small>')}
 function pairing(){popup('Optional companion','<p>Pair a second computer to detect remote changes and verify files there. Standard access also works without pairing.</p><div class="box">Sample pairing code · 381 209</div><small>No connection is made.</small>')}
 function start(){
  if(!complete() || (run&&!run.done))return
  if(['mirror','move','sync'].includes(op)){
- const warning={move:'Remove originals only after successful content verification.',mirror:'Remove 3 destination-only files from '+nameOf(targets[0])+'.',sync:'Apply changes in both directions. One file was edited on both sides.'}
+ const warning={move:'Move 32.4 GB from '+pathOf(source)+' to '+pathOf(targets[0])+'. Each original is removed only after its copy is verified. Stopping leaves earlier moves in place. For multiple destinations, choose Copy or Back up.',mirror:'Remove 3 destination-only files from '+nameOf(targets[0])+'.',sync:'Apply changes in both directions. One file was edited on both sides.'}
  popup('Review '+selected()[0],'<div class="box">'+warning[op]+'</div>'+ (op==='sync'?'<p>notes.txt · Choose how to resolve the conflict.</p><div class="row">'+['Keep both','Use source','Use destination'].map(t=>btn(t,"begin('"+t+"')")).join('')+'</div>':btn('Confirm '+selected()[0],'begin()','primary')))
  }else begin()
 }
 function begin(resolution=''){
- run={op,noun:selected()[0],source,legs:targets.map(i=>({i,p:0,state:'Running'})),verify:op!=='compare'&&(verify||['move','verify'].includes(op)),schedule,watch:repeatable()&&schedule===0,resolution,done:false}
+ run={started:new Date().toISOString(),op,noun:selected()[0],source,legs:targets.map(i=>({i,p:0,state:'Running'})),verify:op!=='compare'&&(verify||['move','verify'].includes(op)),schedule,watch:repeatable()&&schedule===0,resolution,done:false}
  if(repeatable()&&schedule>1)run.legs.forEach(l=>l.state='Scheduled')
  go('Activity')
 }
 function change(k,state){run.legs[k].state=state;activity()}
 function finish(stopped=false){
+ run.ended=new Date().toISOString()
  run.done=true
  run.result=stopped?'Stopped':run.watch?'Watching for changes':'Completed'
  runs.unshift({...run,legs:run.legs.map(l=>({...l}))})
@@ -185,12 +216,14 @@ function finish(stopped=false){
 }
 function tick(){
  if(!run||run.done)return
+ if(modal.open && modal.innerHTML.includes('Stop this run?'))return
  for(const [k,leg] of run.legs.entries()){
   if(leg.state!=='Running')continue
-  leg.p=Math.min(100,leg.p+(k===0?2:1))
+  leg.p=Math.min(100,leg.p+step(leg))
   if(leg.p===100)leg.state='Complete'
   if(page==='Activity'){
    document.getElementById('leg'+k).value=leg.p
+   refreshSummary()
    document.getElementById('phase'+k).textContent=phase(leg)
   }
  }
@@ -199,27 +232,69 @@ function tick(){
   if(page==='History')reports()
  }else if(page==='Activity'&&run.legs.some((l,k)=>l.state==='Complete'&&document.getElementById('buttons'+k).childElementCount))activity()
 }
+function step(l){
+ return l.i>=3?0.5:run.legs.indexOf(l)===0?2:1
+}
 function phase(l){
- const label={compare:'Comparing',verify:'Verifying'}[run.op]||(run.verify&&l.p>=80?'Verifying':'Transferring')
- const seconds=Math.ceil((100-l.p)/(run.legs.indexOf(l)===0?4:2))
+ const label=run.op==='move'?'Moving verified files':{compare:'Comparing',verify:'Verifying'}[run.op]||(run.verify&&l.p>=80?'Verifying':'Transferring')
+ const seconds=Math.ceil((100-l.p)/(step(l)*2))
  return (l.state==='Running'?label:l.state)+' · '+l.p+'%'+(l.state==='Running'?' · '+seconds+'s left':'')
+}
+function totals(){
+ const completed=run.legs.reduce((sum,l)=>sum+l.p,0)
+ const running=run.legs.filter(l=>l.state==='Running')
+ const pct=completed/run.legs.length
+ const remaining=Math.max(0,...running.map(l=>Math.ceil((100-l.p)/(step(l)*2))))
+ const waiting=run.legs.filter(l=>!['Running','Complete'].includes(l.state)).length
+ return {pct,remaining,waiting,completed}
+}
+function bucket(label,id){
+ return `<div class="bucket"><b>${label}</b><div class="vessel"><div id="${id}Fill"></div></div><strong id="${id}Value"></strong></div>`
+}
+function visual(){
+ if(run.op==='move')return `<div class="overview"><div class="buckets">${bucket(nameOf(run.source),'source')}
+ <div><span class="arrow">→</span><h2 id="percent"></h2><small>Verified and moved</small></div>
+ ${bucket(nameOf(run.legs[0].i),'target')}</div>
+ <p>Each file leaves the source only after its destination copy passes verification.</p></div>`
+ return `<div class="overview row"><div class="dial" id="dial"><b id="percent"></b></div>
+ <div class="grow"><small>Overall progress</small><h2 id="amount"></h2><p id="estimate"></p>
+ <small>${run.legs.length} destination${run.legs.length>1?'s':''} · 32.4 GB selected</small></div></div>`
+}
+function refreshSummary(){
+ if(compact)return
+ const {pct,remaining,waiting,completed}=totals()
+ const el=id=>document.getElementById(id)
+ el('percent').textContent=Math.floor(pct)+'%'
+ if(run.op==='move'){
+  for(const [id,value,word] of [['source',100-pct,'left'],['target',pct,'moved']]){
+   el(id+'Fill').style.height=value+'%'
+   el(id+'Value').textContent=(value*.324).toFixed(1)+' GB '+word
+  }
+ }else{
+  el('dial').style.setProperty('--fill',pct+'%')
+  el('amount').textContent=(completed*.324).toFixed(1)+' / '+(run.legs.length*32.4).toFixed(1)+' GB'
+  el('estimate').textContent=run.done?run.result:waiting?waiting+' waiting · '+(remaining?remaining+'s for active work':'Progress saved'):remaining+'s remaining'
+ }
 }
 function activity(){
  if(!run){main.innerHTML='<section><h1>Activity</h1><p>No transfers yet.</p>'+btn('Set up a transfer',"go('Home')")+'</section>';return}
- main.innerHTML=`<section><div class="row spread"><h1>${run.done?run.result:'In progress'}</h1>${btn(compact?'Expand':'Compact view','compact=!compact;activity()')}</div>
- <p>${run.op.toUpperCase()} · ${pathOf(run.source)} · 32.4 GB selected</p>
+ main.innerHTML=`<section><div class="row spread"><h1>${run.done?run.result:run.legs.some(l=>l.state==='Running')?'In progress':'Waiting'}</h1>${btn(compact?'Expand':'Compact view','compact=!compact;activity()')}</div>
+ <p>${run.op.toUpperCase()} · ${pathOf(run.source)}</p>
+ ${compact?'':visual()}<div class="legs">
  ${run.legs.map((l,k)=>`<div class="box"><div class="row spread"><b>${pathOf(l.i)}</b><span id="phase${k}">${phase(l)}</span></div>
  <progress aria-label="${nameOf(l.i)} progress" id="leg${k}" max="100" value="${l.p}"></progress>
- ${!compact&&l.state==='Running'?'<small>Accelerated demo · '+(k===0?'1.30':'0.65')+' GB/s · Sample rate</small>':''}
+ ${!compact&&l.state==='Running'?'<small>Accelerated demo · '+(step(l)*.648).toFixed(2)+' GB/s · Sample rate</small>':''}
  ${l.state==='Offline'?'<p>NET-01 · Progress saved. Reconnect to resume this destination.</p>':''}
  <div class="row" id="buttons${k}">${run.done||l.state==='Complete'?'':l.state==='Running'?btn('Pause',"change("+k+",'Paused')")+btn('Simulate disconnect',"change("+k+",'Offline')",'link'):btn(({Scheduled:'Simulate trigger',Offline:'Reconnect'})[l.state]||'Resume',"change("+k+",'Running')",'primary')}</div></div>`).join('')}
- <div class="row">${run.done?btn('View report',"go('History')",'primary')+btn('New transfer',"go('Home')"):btn('Stop run','stopRun()')+btn('Simulate completion','fastForward()','link')}</div></section>`
+ </div><div class="row">${run.done?btn('View report',"go('History')",'primary')+btn('New transfer',"go('Home')"):btn('Stop run','stopRun()')+btn('Simulate completion','fastForward()','link')}</div></section>`
+ refreshSummary()
 }
-function fastForward(){for(const l of run.legs)if(l.state==='Running')l.p=99;tick()}
+function fastForward(){for(const l of run.legs)if(l.state==='Running')l.p=100-step(l);tick()}
 function stopRun(){
  popup('Stop this run?','<p>Completed copies stay available. Unfinished destinations will be marked stopped.</p><div class="row">'+btn('Keep running','modal.close()')+btn('Stop run','confirmStop()','primary')+'</div>')
 }
 function confirmStop(){
+ if(run.done){modal.close();return}
  for(const l of run.legs)if(l.state!=='Complete')l.state='Stopped'
  modal.close()
  finish(true)
@@ -228,7 +303,7 @@ function reports(){
  main.innerHTML='<section><h1>History</h1>'+(runs.length?runs.map((r,k)=>`<div class="box"><h3>${r.op.toUpperCase()} · ${r.result}</h3>
  <p>${pathOf(r.source)} · 18,462 sample files</p>
  ${r.legs.map(l=>'<p>'+nameOf(l.i)+' · '+l.state+' · '+l.p+'%'+(r.verify&&l.state==='Complete'?' · Content verified':'')+'</p>').join('')}
- <small>${r.resolution}</small><div class="row">${btn('Export sample report','downloadReport('+k+')')}${btn('Repeat setup','repeatJob('+k+')')}${r.op==='back up'&&r.result!=='Stopped'?btn('Restore preview','restore()'):''}</div></div>`).join(''):'<p>Run a sample transfer to see its report.</p>')+'</section>'
+ <small>${r.resolution}</small><div class="row">${btn('Export CSV','exportInfo('+k+')')}${btn('Repeat setup','repeatJob('+k+')')}${r.op==='back up'&&r.result!=='Stopped'?btn('Restore preview','restore()'):''}</div></div>`).join(''):'<p>Run a sample transfer to see its report.</p>')+'</section>'
 }
 function repeatJob(k){
  const r=runs[k]
@@ -236,14 +311,27 @@ function repeatJob(k){
  go('Home')
 }
 function restore(){popup('Restore notes.txt','<p>Earlier version · 12 KB</p><div class="box">Restore as notes-restored.txt<br>Current file preserved</div><small>Preview only. No files are written.</small>')}
+function exportInfo(k){
+ popup('Download transfer report','<p>CSV spreadsheet · One row per destination, with timestamps, operation, source, destination, status, progress, selected GB and verification.</p><div class="box"><b>Excel</b><p>Open the CSV directly, or choose Data → From Text/CSV and select UTF-8 and comma.</p><br><b>Google Sheets</b><p>Choose File → Import → Upload and select the CSV.</p></div>'+btn('Download CSV','downloadReport('+k+')','primary'))
+}
+function csvField(value){
+ let text=String(value)
+ if(/^\s*[=+@-]/.test(text))text="'"+text
+ return '"'+text.replaceAll('"','""')+'"'
+}
+function csvReport(r){
+ const fields=['Sample','Started UTC','Ended UTC','Operation','Source','Destination','Status','Progress (%)','Selected GB','Verification','Conflict resolution']
+ const rows=r.legs.map(l=>['Yes',r.started,r.ended,r.op,pathOf(r.source),pathOf(l.i),l.state,l.p,32.4,
+  !r.verify?'Not requested':l.state==='Complete'?'Verified':'Incomplete',r.resolution])
+ return '\uFEFF'+[fields,...rows].map(row=>row.map(csvField).join(',')).join('\r\n')+'\r\n'
+}
 function downloadReport(k){
- const r=runs[k]
- const data={simulation:true,...r,source:pathOf(r.source),legs:r.legs.map(l=>({...l,location:pathOf(l.i)}))}
  const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
- a.download='syncoba-sample.json'
+ a.href=URL.createObjectURL(new Blob([csvReport(runs[k])],{type:'text/csv;charset=utf-8'}))
+ a.download='syncoba-'+runs[k].started.slice(0,19).replaceAll(':','-')+'.csv'
  a.click()
- setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ modal.close()
+ setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 go('Home')
 setInterval(tick,500)

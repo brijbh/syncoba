@@ -11,3 +11,9 @@ Activity shows the current phase, destination health, completed and total bytes,
 - Email requires consent for recipients and included fields. Default to counts and outcomes. Track delivery independently. Group continuous jobs into periodic summaries or errors only.
 
 Example — 100 items targeted to two locations. Drive completes 100. Server completes 97, skips two identical items and fails one. Report 200 planned outcomes, 197 transferred, two skipped and one failed. Overall status is partial. Retry the failed Server item only.
+
+## CSV export
+
+Offer CSV as the primary spreadsheet export. Explain the row unit before downloading. The prototype exports one row per destination with UTC times, operation, endpoints, status, percentage, selected GB, verification and conflict outcome. Selected GB repeats for each target. Summing it counts planned destination work, not unique source data. Use UTF-8 with BOM, quote fields, escape embedded quotes and neutralize untrusted formula prefixes.
+
+Excel users can open the file directly or choose Data → From Text/CSV. Google Sheets users choose File → Import → Upload. Include these instructions in the export dialog. A full production report also needs item-level evidence and retry details.
