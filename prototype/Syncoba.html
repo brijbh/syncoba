@@ -91,6 +91,49 @@ label{display:block;margin:14px 0}input[type=checkbox]{accent-color:#193ff1;widt
 .mapfoot{padding:12px 20px;font-size:15px;color:var(--sub)}
 @media(prefers-reduced-motion:reduce){.packets{animation:none}}
 @media(max-width:600px){.network{grid-template-columns:23% 29% 48%;padding:16px 3%}.target{gap:5%}.packets{stroke-width:4;stroke-dasharray:4 14}.joint{width:8px;height:8px}.review select{font-size:14px}}
+/* Theme changes use CSS only so ongoing transfers and the current dialog survive. */
+body.terminal{
+ --mono:"Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+ font:16px/1.55 var(--mono);
+ --bg:#fff;--soft:#f6f8f9;--ink:#14212d;--sub:#455568;--blue:#1549b6;
+ --line:#aebccb;--tint:#edf4fb;--good:#00684b;--action:#1646af;--actionText:white
+}
+body.terminal.dark{
+ --bg:#0b1115;--soft:#101a20;--ink:#e2eee9;--sub:#a4b9bf;--blue:#78e8bd;
+ --line:#3b565b;--tint:#11252a;--good:#88edaa;--action:#78e8bd;--actionText:#08261c
+}
+.terminal :is(button,select,input,.map,.box,dialog,.overview,.server i,.pc,.pc:after){
+ border-radius:3px;box-shadow:none
+}
+.terminal .sentence{font-size:clamp(22px,2.6vw,42px);letter-spacing:-.035em}
+.terminal :is(h1,h2){letter-spacing:-.035em}
+.terminal h1:before,.terminal .sentence:first-child:before{content:">";color:var(--blue);margin-right:.22em}
+.terminal .sentence:first-child:before{margin:0}
+.terminal .slot{border:1px solid var(--line);padding:10px 12px}
+.terminal .primary{background:var(--action);color:var(--actionText)}
+.terminal .primary:hover{filter:brightness(1.1)}
+.terminal aside{border-left:1px dashed var(--line);font-size:clamp(16px,1.3vw,21px)}
+.terminal .pc,.terminal .server i{background:var(--bg);border:2px solid var(--blue);color:var(--blue)}
+.terminal .pc:before{content:">_";position:absolute;top:6px;left:8px;font-weight:700;color:var(--blue)}
+.terminal .pc:after{background:var(--blue);height:5px;bottom:-7px}
+.terminal .overview,.terminal .network{background:var(--soft)}
+.terminal .network{--link:#1857c8;--fill:#00724e;--empty:#d2dce6}
+.terminal.dark .network{--link:#80bfff;--fill:#58dba5;--empty:#2c4149}
+.terminal .tiles i{border-radius:0}
+.terminal :is(progress,input){accent-color:var(--blue)}
+.terminal .legs .box{box-shadow:none}
+.terminal .maphead,.terminal .mapfoot,.terminal .metrics{border-style:dashed;border-width:0 0 1px}
+.terminal .mapfoot{border-width:1px 0 0}
+.themeChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border:0;padding:0;margin:0}
+.themeChoices legend{font-size:18px;font-weight:650;margin-bottom:12px}
+.themeChoices label{margin:0;cursor:pointer;padding:10px;border:2px solid var(--line);border-radius:12px;font:600 15px/1.4 "Segoe UI",Arial,sans-serif}
+.themeChoices label:has(:checked){border-color:var(--blue)}
+.themeChoices input{accent-color:var(--blue);margin:0 7px 0 0;vertical-align:middle}
+.swatch{display:block;background:var(--paper);color:var(--text);padding:14px;margin-bottom:10px;border-radius:7px;border:1px solid #8791a944;font-size:17px}
+.swatch i{display:block;background:linear-gradient(to right,var(--accent) 65%,#8893a536 65%);height:7px;border-radius:6px;margin-top:11px}
+.swatch.code{font:600 16px/1.45 Consolas,monospace}
+.swatch.code,.swatch.code i{border-radius:0}
+@media(max-width:560px){.themeChoices{grid-template-columns:1fr}.swatch{padding:8px}.terminal nav button{font-size:12px}.terminal nav{gap:2px}}
 </style>
 <header><div class="brand" role="img" aria-label="Syncoba"></div><nav></nav><button onclick="settings()">⚙ Settings</button></header>
 <main></main><footer><button onclick="go('Review')">Activity preview</button><span>Interactive prototype · Sample files only</span><button onclick="location.reload()">Reset demo</button></footer>
@@ -227,7 +270,36 @@ function compareExample(){
  popup('What happens to notes.txt?',`<div class="row">${['Add','Edit','Delete'].map(t=>btn(t,"example='"+t+"';compareExample()",example===t?'chosen':'')).join('')}</div>`+
  [op,op==='sync'?'back up':'sync'].map(key=>'<div class="box"><b>'+key.toUpperCase()+'</b><p>'+scenario(key)+'</p></div>').join('')+'<small>Example only · No files are changed.</small>')
 }
-function settings(){popup('Settings',`<label><input type="checkbox" ${document.body.classList.contains('dark')?'checked':''} onchange="document.body.classList.toggle('dark')"> Dark theme</label><p>Sample data resets when you reload.</p><div class="row">${btn('Try empty Home',"source=null;targets=[];go('Home')")}</div>`)}
+const themes=[
+ {id:'light',name:'Regular Light',paper:'#ffffff',text:'#101327',accent:'#163cf2'},
+ {id:'dark',name:'Regular Dark',paper:'#111526',text:'#f1f4ff',accent:'#abc0ff'},
+ {id:'terminal-white',name:'Terminal White',paper:'#ffffff',text:'#14212d',accent:'#1549b6'},
+ {id:'terminal-dark',name:'Terminal Dark',paper:'#0b1115',text:'#e2eee9',accent:'#78e8bd'}
+]
+let currentTheme='light'
+function applyTheme(id){
+ currentTheme=themes.some(theme=>theme.id===id)?id:'light'
+ document.body.classList.toggle('terminal',currentTheme.startsWith('terminal-'))
+ document.body.classList.toggle('dark',currentTheme.endsWith('dark'))
+}
+function chooseTheme(id){
+ applyTheme(id)
+ // Some browsers restrict storage for locally opened HTML files.
+ try{localStorage.setItem('syncoba.theme',currentTheme)}
+ catch{document.getElementById('themeNote').textContent='This browser can keep your choice only while this page is open.'}
+}
+function settings(){
+ const choices=themes.map(theme=>{
+  const mono=theme.id.startsWith('terminal-')
+  return `<label><span aria-hidden="true" class="swatch ${mono?'code':''}" style="--paper:${theme.paper};--text:${theme.text};--accent:${theme.accent}">${mono?'&gt; ':''}Copy · 65%<i></i></span>
+   <input type="radio" name="appearance" value="${theme.id}" ${theme.id===currentTheme?'checked':''} onchange="chooseTheme(this.value)">${theme.name}</label>`
+ }).join('')
+ popup('Settings',`<fieldset class="themeChoices"><legend>Appearance</legend>${choices}</fieldset>
+ <p id="themeNote" role="status" class="muted" style="margin:16px 0">Select a theme to apply it immediately.</p>
+ <div class="row spread">${btn('Try empty Home',"source=null;targets=[];go('Home')")}${btn('Done','modal.close()','primary')}</div>`)
+}
+try{applyTheme(localStorage.getItem('syncoba.theme'))}
+catch{applyTheme('light')}
 function connections(){
  main.innerHTML='<section><div class="row spread"><h1>Connections</h1><button class="primary" onclick="cloud()">＋ Connect cloud storage</button></div><div class="grid">'+locations.map(([n,path,info],i)=>`<div class="box"><h3>${n}</h3>${path}<small>${info}</small>${btn('Test connection','testLocation('+i+')','link')}</div>`).join('')+'</div>'+btn('Explore companion pairing','pairing()')+'</section>'
 }

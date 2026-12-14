@@ -19,7 +19,7 @@ These IDs describe intended behavior. The [feature matrix](FEATURE-MATRIX.md) pr
 | R13 | Receive a result | Retain history, export a complete report to Desktop or a chosen folder and optionally email a redacted report to configured recipients. |
 | R14 | Recover previous content | Support version retention and restore previews. Preserve a recoverable copy before destructive replacement when enabled. |
 | R15 | Protect access | Use scoped credentials, authenticated endpoints and explicit pairing. Keep secrets out of reports. |
-| R16 | Use the app independently | Keyboard operation, readable status, accessible focus, reduced motion, light and dark themes. |
+| R16 | Use the app independently | Keyboard operation, readable status, accessible focus, reduced motion, Regular Light, Regular Dark, Terminal White and Terminal Dark. |
 | R17 | Consolidate | Map multiple source roots to individual folders on one destination device. Preview the resolved tree and aggregate space by volume. Preserve the originals. |
 | R18 | Review duplicates | Show same-content groups, path conflicts and potential savings separately. Skipping requires an approved rule and a verified retained copy. |
 | R19 | Move to multiple targets | Make each selected destination required. Defer removal until all required copies are committed and content-verified under the chosen policy. |

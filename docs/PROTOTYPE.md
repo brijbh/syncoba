@@ -1,4 +1,4 @@
-# Syncoba prototype review · 0.5
+# Syncoba prototype review · 0.6
 
 [Download the HTML prototype](../prototype/Syncoba.html) using GitHub’s Download raw file button. Open the saved file in a desktop browser. It is self-contained. The logo is embedded. No server, installation, actual account or filesystem access is required. Export sample report creates a UTF-8 CSV download on request.
 
@@ -14,7 +14,7 @@ Use Back to Home to configure a run. Its Activity view uses the same visualizati
 2. Select the operation, then **Help me choose**. Compare Backup and Sync using Add, Edit and Delete. Check that the direction and consequences are clear.
 3. Choose **Back up**, use **Add destination** for Travel SSD and Google Drive, and click **Ready** to inspect the sample checks. Enable verification under Options and start the backup.
 4. In Activity, disconnect just one destination. Choose **Simulate completion** to finish running legs. Reconnect the offline target, pause and resume it, then simulate completion again. Check History, export a sample report and preview restore.
-5. Try Mirror and cancel the removal preview. Switch to Sync and choose a conflict resolution. Try scheduled backup and trigger it from Activity. Switch to dark mode and inspect the same states.
+5. Try Mirror and cancel the removal preview. Switch to Sync and choose a conflict resolution. Try scheduled backup and trigger it from Activity. Open Settings → Appearance and compare all four themes. The selection applies immediately. Browser storage availability determines whether the preference survives reload.
 6. Reset demo clears in-memory state. The accelerated clock, rates, device information and checks are illustrative. Watching represents a resting state.
 
 ## Activity, cloud and report review

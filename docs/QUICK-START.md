@@ -31,3 +31,7 @@ Each grid shows the data selected for this job. In Copy and Back up, the source 
 Select **Simulate disconnect** on one active destination. The other destination continues. Select **Reconnect** and confirm the interrupted percentage advances again. For other conditions, look up the message code in the [error guide](ERROR-CATALOG.md).
 
 The preview resets on reload. Only the CSV export creates a download. The [walkthrough](PROTOTYPE.md) lists the simulated features and limitations.
+
+## Change the appearance
+
+Choose **Settings → Appearance**. Select Regular Light, Regular Dark, Terminal White or Terminal Dark. The sample changes immediately. Choose **Done** to return to your work.

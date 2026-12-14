@@ -25,7 +25,7 @@ Public mockup with sample locations and illustrative counts. The approved decisi
 | History and restore | Filter runs, open reports, repeat with new checks, preview and restore older versions. |
 | Settings | Manage bandwidth, concurrency, startup, notifications, retention, accessibility and privacy. |
 
-Prototype with synthetic data. Review loading, empty, offline, error, keyboard, narrow window and dark states before freezing the screen set.
+Prototype with synthetic data. Review loading, empty, offline, error, keyboard, narrow window and all four appearance themes before freezing the screen set.
 
 [Explore the clickable prototype and review coverage](PROTOTYPE.md). The remaining screens are proposals for review.
 
