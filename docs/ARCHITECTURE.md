@@ -27,3 +27,7 @@ A desktop caller supplies a typed request with authorized roots, operation, mapp
 The core depends on small capability interfaces for storage, checkpoints and access to scoped credentials. Implementations translate platform-specific behavior. Callers cannot bypass safety policies through an alternate UI. Keep Tauri types, webview handles and dialog calls outside the core. A headless test must be able to create a plan, execute on disposable storage, interrupt, resume and inspect results without loading a desktop runtime.
 
 An external library or CLI can later adapt this boundary. Decide public API stability, serialization versions and packaging when an external consumer exists.
+
+## Presentation layer
+
+Follow the [production UI library baseline](UI-DESIGN-SYSTEM.md). Use React Aria Components, CSS Modules, shared theme tokens, bundled Inter and JetBrains Mono fonts, and Lucide React icons. Keep progress rendering separate from execution. Verify visual consistency against the approved prototype using simulated events.
