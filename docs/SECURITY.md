@@ -16,4 +16,4 @@ Keep telemetry off by default. Explain network access before first use. Require 
 
 ## Reporting security issues
 
-A private reporting channel must be established before release. Keep credentials, private paths, exploit details and raw user logs out of public issues. Public bug reports should use synthetic reproductions.
+Follow the [security reporting instructions](../SECURITY.md) to contact the maintainer privately. Keep credentials, private paths, exploit details and raw user logs out of public issues. Public bug reports should use synthetic reproductions.

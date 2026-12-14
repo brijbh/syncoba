@@ -2,11 +2,13 @@
 
 **Sync. Copy. Back up.**
 
-Syncoba is a planned open-source desktop app for moving large collections of files between computers, drives and cloud storage. Cubbon is the repository name.
+Created and maintained by [Brijesh Bhaskaran](https://github.com/brijbh) · [brijeshb@gmail.com](mailto:brijeshb@gmail.com)
+
+Syncoba is a planned open-source desktop app for moving large collections of files between computers, drives and cloud storage.
 
 Choose what you want to do in a sentence, see what will happen to your files, then start the transfer. Each destination has its own progress and recovery state.
 
-> **Design stage** · The home layout and brand are approved. The specification is under review. There is no installable release yet. The open-source license is still to be selected.
+> **Design stage** · The visual design is frozen. The engineering specification is under review. There is no installable release yet. The open-source license is still to be selected.
 
 ![Syncoba home screen design with a backup from Laptop to Server](docs/assets/home.png)
 
@@ -29,3 +31,11 @@ Read the [product requirements](docs/PRD.md), then review the [open decisions](d
 | Engineering | [Architecture](docs/ARCHITECTURE.md) · [Transfer engine](docs/TRANSFER-ENGINE.md) · [Data integrity](docs/DATA-INTEGRITY.md) · [Security](docs/SECURITY.md) |
 | Quality | [Errors and recovery](docs/ERROR-CATALOG.md) · [Performance](docs/PERFORMANCE.md) · [Acceptance tests](docs/ACCEPTANCE-TESTS.md) |
 | Delivery | [Development plan](docs/DEVELOPMENT-PLAN.md) · [Agent instructions](AGENTS.md) |
+
+## Project and community
+
+Syncoba began with a simple need: keep a development folder on one computer backed up to another, including work that has yet to be committed to Git. The design grew to support large transfers across several locations while making it clear what happens to each copy.
+
+[Creator](AUTHORS.md) · [Contributors](CONTRIBUTORS.md) · [Governance](GOVERNANCE.md) · [Planned milestones](docs/DEVELOPMENT-PLAN.md)
+
+For general questions and design feedback, [open an issue](https://github.com/brijbh/syncoba/issues) or contact the maintainer. Keep private file details out of public discussions. See [security reporting](SECURITY.md) for sensitive concerns.

@@ -4,7 +4,7 @@ Baseline · 14 December 2026 · Design review in progress
 
 | ID | Agreed direction | Consequence |
 |---|---|---|
-| D01 | Public product Syncoba, repository cubbon | Use Syncoba in the interface and distribution. |
+| D01 | Public product Syncoba, repository [brijbh/syncoba](https://github.com/brijbh/syncoba) | Use Syncoba in the interface and distribution. |
 | D02 | Blue double-arrow S and lowercase pixel wordmark B | Standalone icon must remain recognizable at 26 px. |
 | D03 | Light home variation 3 | 60% sentence controls, 40% illustrated explanation, top navigation, Settings at upper right. |
 | D04 | Large transfers and multiple destinations | Persist progress per destination, limit resources and allow independent recovery. |
@@ -20,6 +20,7 @@ Baseline · 14 December 2026 · Design review in progress
 | D14 | Human-readable modules, descriptive names, generous comments, self-service errors and simple docs | Apply the [programming constitution](../CONTRIBUTING.md) to all contributions. Preserve an engine boundary for future reuse. |
 | D15 | Regular Light, Regular Dark, Terminal White and Terminal Dark | Switch appearance in Settings without interrupting operations. |
 | D16 | UI direction frozen at prototype 0.6 | Preserve the four themes, sentence home, S-arrow, pixel wordmark and Activity C. The [design system](UI-DESIGN-SYSTEM.md) records the engineering selections for production. |
+| D17 | Brijesh Bhaskaran is the public creator and maintainer | Use the approved [author credit and contact](../AUTHORS.md) in official project materials. |
 
 ## Questions for the freeze review
 

@@ -2,6 +2,8 @@
 
 These rules apply to human contributors and coding agents. Start with the [requirements](docs/PRD.md) and [decision register](docs/DECISIONS.md). The current phase is design review.
 
+See [governance](GOVERNANCE.md) for proposing changes and [contributor credits](CONTRIBUTORS.md) for attribution. Report sensitive concerns [privately](SECURITY.md).
+
 ## 1. Make the code easy to understand
 
 Give each module one job and an explicit interface. A reader should be able to follow a transfer from selection to planning, execution, verification and reporting. Keep policy decisions in the core. Put platform and provider differences behind adapters. Extract a helper when it names a meaningful operation or isolates a side effect. Avoid splitting a simple operation into files that must always be read together.
