@@ -14,11 +14,13 @@ Baseline · 14 December 2026 · Design review in progress
 | D08 | Optional companion and open-source distribution | Support useful operation without installing a companion. |
 | D09 | Freeze product and UX before autonomous implementation | Owner reviews the prototype and specifications, then tests the resulting build. |
 | D10 | Activity Option C approved with totals and curved branches | Combine pixel grids and particle streams. Count selected bytes, files and folders once across all destinations. |
+| D11 | Multi-destination Move | Every selected destination must hold a verified copy before source removal. |
+| D12 | Many-to-one Copy with multiple output folders | Map each source explicitly, preview collisions and offer duplicate analysis. |
 
 ## Questions for the freeze review
 
 1. Which operations, connectors and operating systems ship first? See the [proposed sequence](FEATURE-MATRIX.md).
-2. Confirm destination edits, retention limits, lost baselines, mass deletion thresholds and multi-destination move policy. See [integrity](DATA-INTEGRITY.md).
+2. Confirm destination edits, retention limits, lost baselines, mass deletion thresholds and whole-job versus per-file removal timing for Move. See [integrity](DATA-INTEGRITY.md).
 3. Approve remaining screens, responsive states, scheduling defaults, exclusions and the assistance level. Decide whether automatic background startup is opt-in.
 4. Choose the license, contribution terms, supported versions, update channel and signing process. Confirm the technical stack, companion scope, cloud permissions and email delivery mechanism.
 5. Approve measurable resource limits, validation levels, test environments and release gates.

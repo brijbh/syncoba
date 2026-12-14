@@ -21,3 +21,11 @@ Use simulated files in the explanation panel. For backup, adding notes.txt creat
 - Resolve a conflict by inspecting both versions, keeping both, choosing a side or skipping. Preview scope before applying a rule to multiple files.
 - From History, repeat a job with fresh checks or restore a version to a new path. Replacing existing data requires confirmation.
 - Show optional companion benefits during connection setup. Offer standard access without pairing. Revocation stops future companion access.
+
+## Consolidate on one computer
+
+For Copy, show **Add source** alongside **Add destination**. Choosing several sources opens a mapping table with one destination computer. Start with a unique subfolder per source and keep relative paths. Show the full output path, check free space for all mappings on each volume and flag collisions before Start. A disconnected source pauses only its own work. Show incoming curved streams converging on the destination. Weight the destination grid by planned bytes, with skipped duplicates listed separately.
+
+## Move to several locations
+
+Name all required destinations in the confirmation. Explain when originals will be removed. Mark each branch as copying, verifying, verified or blocked. The source grid shrinks only on confirmed removals. While copies are verified but originals remain, show “Waiting to remove originals” and the reason.

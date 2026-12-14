@@ -7,12 +7,22 @@ All entries describe plans. No release scope is frozen.
 | Operations | Preview, Copy, Back up, Compare, Verify | Move, Mirror and two-way Sync after destructive-action tests |
 | Locations | Local folders, external drives, mounted shares, SFTP | WebDAV, native network connectors, cloud accounts |
 | Selection | Files, folders, multiple selections and destination picker | Saved sets, favorites and filter presets |
-| Topology | One source to one or several independent destinations | Remote relay and provider-side copy, then evaluate many-source mappings |
+| Topology | One source to one or several independent destinations | Multi-source Copy, multi-destination Move, remote relay and provider-side copy |
 | Automation | Manual, immediate, continuous watch and reconciliation | Schedules, on-connect and sleep controls |
 | Recovery | Durable queue, file-level restart, content verification | Verified chunk checkpoints and remote delta algorithms |
 | Reports | Local history, Desktop HTML report, CSV and JSON | PDF, opt-in email and scheduled summaries |
 | Platforms | Windows desktop with Linux SFTP test endpoint | Native macOS and Linux clients, optional paired companion |
 | Interaction | Approved home, contextual help, progress, errors, history | Floating monitor, tray controls, expanded assistance and themes |
+
+## Approved capabilities · release timing open
+
+| Operation | Layout | Behavior |
+|---|---|---|
+| Consolidate with Copy (R17) | Many locations → one computer, several output folders | Keep each source in its own folder by default. Allow editable mappings, aggregate storage checks and independent recovery. |
+| Scan for duplicates (R18) | Across selected sources and existing output | Optional content-based scan with potential savings and explicit skip choices. |
+| Move to multiple destinations (R19) | One source → several required destinations | Verify every required copy before removing the corresponding originals. |
+
+Additional organization proposals include merging by relative path, grouping by type or date and custom naming rules. Many-to-many jobs and multi-party two-way sync remain exploratory. See [copy strategy](COPY-STRATEGY.md).
 
 ## Connector contract
 

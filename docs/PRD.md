@@ -10,7 +10,7 @@ These IDs describe intended behavior. The [feature matrix](FEATURE-MATRIX.md) pr
 | R04 | Know readiness | Check identity, network when relevant, permissions, space, quotas, path hazards and compatibility per destination. Show unknowns. |
 | R05 | Authorize the plan | Preview creations, replacements, skips, conflicts and removals. Bind approval to the current scope. Start automatically after any pending mandatory checks pass for an authorized job. |
 | R06 | Choose semantics | Distinguish Copy, Move, Back up, Mirror, Sync, Compare and Verify. Enforce the rules below. |
-| R07 | Fan out | Track each destination separately. Pause, resume, retry or remove one leg without repeating completed work elsewhere. |
+| R07 | Fan out | Track each destination separately. Pause, resume, retry or remove an optional leg without repeating completed work elsewhere. |
 | R08 | Handle large jobs | Stream discovery, bound memory and active work, select a safe transfer strategy and respond to changing conditions. |
 | R09 | Recover | Persist progress. Resume transient failures automatically. User pauses survive restart until explicitly resumed. |
 | R10 | Repeat reliably | Support immediate, manual, scheduled, on-connect and continuous operation. Reconcile missed changes and avoid overlapping runs. |
@@ -20,13 +20,16 @@ These IDs describe intended behavior. The [feature matrix](FEATURE-MATRIX.md) pr
 | R14 | Recover previous content | Support version retention and restore previews. Preserve a recoverable copy before destructive replacement when enabled. |
 | R15 | Protect access | Use scoped credentials, authenticated endpoints and explicit pairing. Keep secrets out of reports. |
 | R16 | Use the app independently | Keyboard operation, readable status, accessible focus, reduced motion, light and dark themes. |
+| R17 | Consolidate | Map multiple source roots to individual folders on one destination device. Preview the resolved tree and aggregate space by volume. Preserve the originals. |
+| R18 | Review duplicates | Show same-content groups, path conflicts and potential savings separately. Skipping requires an approved rule and a verified retained copy. |
+| R19 | Move to multiple targets | Make each selected destination required. Defer removal until all required copies are committed and content-verified under the chosen policy. |
 
 ## Operation contract
 
 | Choice | User-facing promise | Edge behavior proposed for review |
 |---|---|---|
 | Copy | Make a one-time copy and keep originals. | Ask on conflicting content. No further watching. |
-| Move | Remove originals only after verified delivery. | Initially single destination. Retain source if verification fails or source changes. |
+| Move | Remove originals only after verified delivery. | One or multiple required destinations. Retain source if verification fails or source changes. |
 | Back up | Send new and changed data one way. Keep destination-only files. | A destination edit never flows back. Protect it before replacing. A missing backup can be recreated on the next scan. |
 | Mirror | Make the destination match the selected source within scope. | Preview removals, protect excluded files and abort deletion on incomplete scans. |
 | Sync | Apply changes in either direction, including deletions. | Start with two endpoints. Conflicts require an explicit resolution or an approved rule. |

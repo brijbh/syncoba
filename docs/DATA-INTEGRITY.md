@@ -23,3 +23,9 @@ A timestamp or multipart identifier alone cannot establish content equality. A r
 ## Restore
 
 Keep history outside watched roots. Index original path, run, destination, time and available digest. Preview restore to an alternate path by default. Check capacity and verify restored content before offering replacement. Retention duration and size budgets await approval. Preserve history during failed runs and show which versions would expire before changing retention.
+
+## Multi-destination Move · R19
+
+Proposed default: wait until the entire plan has passed verification on all required targets before starting cleanup. An optional per-file policy may release a file only after it passes at every required target. Never silently downgrade to fewer targets. A plan change requires a fresh preview and permission. Preserve sources when an endpoint cannot prove content equality.
+
+Record durable receipts per source version and target version. Recheck them and the original before each removal. Block removal on a missing, replaced or unreachable target. If the source cannot be safely removed by identity, retain it for manual cleanup. Journal each removal separately. A crash during cleanup can leave a partially removed tree. Report exactly what remains and reconcile before retrying. Never delete an entire directory recursively to finish a move.

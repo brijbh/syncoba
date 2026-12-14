@@ -4,6 +4,8 @@
 
 Resolve physical identities, normalize names according to the destination, detect case and Unicode collisions, unsupported metadata, reserved names, path limits, inaccessible items and overlapping roots. Treat links as leaves by default. Never traverse outside an authorized root. Check authentication, network reachability, write capability, quota and free space including staging and retained versions. Pure comparisons make no writes. Unknown capacity requires explicit disclosure. An incomplete scan blocks deletion.
 
+See the [copy algorithm discussion](COPY-STRATEGY.md) for consolidation, multi-target verification and benchmark proposals.
+
 ## Route selection
 
 Rank candidates first by required correctness and access constraints, then by expected completion time, cost and resource use.
@@ -15,6 +17,7 @@ Rank candidates first by required correctness and access constraints, then by ex
 | Large remote file | Ranged or multipart resume with stable source identity | Restart affected file |
 | Many small entries | Paged enumeration and bounded parallel batches | Reduce concurrency on latency or throttling |
 | Modified large content | Delta transfer with trusted block signatures | Verified whole-file copy |
+| Many sources, one volume | Fair per-source queues sharing a destination write limit | Serialize on contention |
 | One source, many targets | Independent queues, optional bounded shared reads | Reopen the same stable source version per leg |
 
 Use compression only when negotiated and beneficial. Show relay costs and staging requirements before approval. Revalidate if a fallback changes the user-approved route, cost or guarantees.

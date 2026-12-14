@@ -20,6 +20,9 @@ All cases are **planned**. Start with synthetic data in isolated roots, a separa
 | AT14 | R14 | Replace a file twice, restore the earlier version elsewhere. | Restored digest matches the chosen version. Current copy stays intact. |
 | AT15 | R15 | Change host key, revoke pairing, swap a link outside scope and inspect diagnostics. | Access blocked, no escaped writes, no secrets in logs or reports. |
 | AT16 | R16 | Complete setup using keyboard and screen reader at 200% zoom and reduced motion. | Full controls reachable, focus restored, statuses announced without color dependence. |
+| AT17 | R17 | Map three sources of 10, 30 and 60 GB into three folders on one volume. Disconnect the largest after the first two finish. | Plan for 100 GB before overhead. Show 40% delivered and resume only outstanding work. Reject alias overlaps and insufficient combined space. |
+| AT18 | R18 | Try equal-size different bytes, identical bytes under distinct names, case-only collisions and a file changed after scanning. | Preserve distinct content. Count verified savings only where the user approves a skip. Revalidate the retained copy. |
+| AT19 | R19 | Move to three targets. Corrupt one copy, disconnect a verified target and interrupt cleanup on retry. | Required receipts gate removal. Preserve unverified originals. Recover the cleanup journal without removing new files or duplicating completed deliveries. |
 
 ## AT06 · operation fixtures
 
