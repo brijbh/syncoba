@@ -1,10 +1,10 @@
-# Syncoba prototype review · 0.6
+# Syncoba prototype review · 0.7
 
 [Download the HTML prototype](../prototype/Syncoba.html) using GitHub’s Download raw file button. Open the saved file in a desktop browser. It is self-contained. The logo is embedded. No server, installation, actual account or filesystem access is required. Export sample report creates a UTF-8 CSV download on request.
 
 ## Activity preview
 
-The file opens on a simulated backup to Server, Travel SSD and Google Drive. The initial snapshot shows 78%, 92% and 25%. Pause or scrub the timeline, switch to Copy or Move, or reset to the approved snapshot. The timeline is an accelerated demonstration. Rates and counts are examples. Reduced motion disables moving packets and initial autoplay.
+The file opens on Home. Select Activity preview in the footer for a simulated backup to Server, Travel SSD and Google Drive. The initial snapshot shows 78%, 92% and 25%. Pause or scrub the timeline, switch to Copy or Move, or reset to the approved snapshot. The timeline is an accelerated demonstration. Rates and counts are examples. Reduced motion disables moving packets and initial autoplay.
 
 Use Back to Home to configure a run. Its Activity view uses the same visualization for Copy, Back up and Move. Pause or disconnect one destination in its own panel. The footer reopens the standalone preview. Only runs started from Home create reports.
 
@@ -21,7 +21,7 @@ Use Back to Home to configure a run. Its Activity view uses the same visualizati
 
 - Use **Connect cloud storage** in Connections or either picker. Google Drive is preconnected. Add a sample OneDrive, Dropbox or Amazon S3 location. No credentials or actual provider requests are involved. Cloud locations can be sources or destinations.
 - Copy and Back up allow several destinations. Review the curved branches and independent destination controls. Simulate disconnection, complete the active work, then reconnect. The overall result must wait for every destination.
-- Move uses one destination. Review the source and target before confirming. The two containers represent selected data left at the source and verified data moved, excluding unrelated disk contents. Pause freezes both. A stopped move retains previously completed work.
+- Try Copy, Move and Sync with one or several sources or destinations. For Move, type MOVE and explicitly confirm. Configured Move runs simulate whole-job verification. The separate animation preview illustrates per-file removal.
 - History → Export CSV explains the fields and how to import the report into Excel or Google Sheets. A row represents a destination in a sample run.
 
 ## Review boundaries
@@ -44,3 +44,5 @@ Node state tests with a minimal document stub exercised all seven operations, ge
 The home direction and brand are approved. Remaining interaction proposals require product-owner review. See the [decision register](DECISIONS.md) for the full list.
 
 Additional state checks covered three destinations with a disconnected cloud leg, Move container levels before and after pause, and CSV parsing with three destination rows. Real cloud access and spreadsheet applications were not tested.
+
+The layout controls, typed checkpoint and reports are simulated. A consolidated run divides the fixed sample size equally across its input folders. Native authorization, durable verification, real peer reconciliation and source deletion require engine implementation and tests.

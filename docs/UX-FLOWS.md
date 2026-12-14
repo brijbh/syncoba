@@ -24,8 +24,14 @@ Use simulated files in the explanation panel. For backup, adding notes.txt creat
 
 ## Consolidate on one computer
 
-For Copy, show **Add source** alongside **Add destination**. Choosing several sources opens a mapping table with one destination computer. Start with a unique subfolder per source and keep relative paths. Show the full output path, check free space for all mappings on each volume and flag collisions before Start. A disconnected source pauses only its own work. Show incoming curved streams converging on the destination. Weight the destination grid by planned bytes, with skipped duplicates listed separately.
+For Copy, Move and Sync, show **Add source** alongside **Add destination**. Choosing several sources opens a mapping table with one destination computer. Start with a unique subfolder per source and keep relative paths. Show the full output path, check free space for all mappings on each volume and flag collisions before Start. A disconnected source pauses only its own work. Show incoming curved streams converging on the destination. For Copy and Move, weight the destination grid by planned bytes, with skipped duplicates listed separately.
 
 ## Move to several locations
 
 Name all required destinations in the confirmation. Explain when originals will be removed. Mark each branch as copying, verifying, verified or blocked. The source grid shrinks only on confirmed removals. While copies are verified but originals remain, show “Waiting to remove originals” and the reason.
+
+## Confirmation and synchronization
+
+Choose multiple locations on one side only. For every Move, show the actual list of mappings, total files, size, deletion consequences and whether any endpoints are remote, cloud or removable. Start with an empty field. Enable Confirm move only on exact uppercase MOVE. Require a separate click or keyboard activation. Cancel, Escape and changing the plan invalidate confirmation. Repeat setup never restores it.
+
+For Sync, “source” and “destination” describe the layout only. Both sides can change. Explain edit and deletion propagation before activation. In a shared hub, an edit from one connected peer can reach the others. Preview every affected location and withhold conflicting changes until resolved.

@@ -17,3 +17,7 @@ Keep telemetry off by default. Explain network access before first use. Require 
 ## Reporting security issues
 
 Follow the [security reporting instructions](../SECURITY.md) to contact the maintainer privately. Keep credentials, private paths, exploit details and raw user logs out of public issues. Public bug reports should use synthetic reproductions.
+
+## Move authorization · R21
+
+Typed MOVE is a deliberate-action check. Enforce authorization in the native engine as well. Bind one approval to a run, plan revision, resolved endpoint identities, exact mappings, item versions, removal policy and verification rules. Reject stale, replayed or absent approvals. Persist no confirmation text or reusable override. Require fresh review after restart before source cleanup, or after any scope change. A same-session pause may resume an unchanged verified plan. Never start an unattended new Move from history or a schedule. Preserve safe transfer checkpoints separately from removal authority.

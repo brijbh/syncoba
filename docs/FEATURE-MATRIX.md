@@ -22,7 +22,17 @@ All entries describe plans. No release scope is frozen.
 | Scan for duplicates (R18) | Across selected sources and existing output | Optional content-based scan with potential savings and explicit skip choices. |
 | Move to multiple destinations (R19) | One source → several required destinations | Verify every required copy before removing the corresponding originals. |
 
-Additional organization proposals include merging by relative path, grouping by type or date and custom naming rules. Many-to-many jobs and multi-party two-way sync remain exploratory. See [copy strategy](COPY-STRATEGY.md).
+Additional organization proposals include merging by relative path, grouping by type or date and custom naming rules. Many-to-many jobs remain exploratory. See [copy strategy](COPY-STRATEGY.md).
+
+## Required layouts · R21 and R22
+
+| Operation | One to one | One to many | Many to one |
+|---|---|---|---|
+| Copy | Duplicate files | Independent outputs | Separate folders per input |
+| Move | Verified relocation | Verify every required destination | Verify each source mapping before removal |
+| Sync | Two-way pair | Shared hub with conflict review | Separate two-way folder pairs at one hub |
+
+Every Move requires the typed checkpoint. These requirements apply when each operation ships. Release timing remains subject to owner approval.
 
 ## Connector contract
 

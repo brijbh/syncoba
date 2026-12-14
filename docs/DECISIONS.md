@@ -22,6 +22,8 @@ Baseline · 14 December 2026 · Design review in progress
 | D16 | UI direction frozen at prototype 0.6 | Preserve the four themes, sentence home, S-arrow, pixel wordmark and Activity C. The [design system](UI-DESIGN-SYSTEM.md) records the engineering selections for production. |
 | D17 | Brijesh Bhaskaran is the public creator and maintainer | Use the approved [author credit and contact](../AUTHORS.md) in official project materials. |
 | D18 | GNU GPL version 3 only for Syncoba Desktop and its prototype | Use [GPL-3.0-only](../LICENSE). A separate license for a future standalone engine requires a separate decision. |
+| D19 | Type MOVE for every move | Require explicit review of all local and external paths. Invalidate approval when the plan changes. |
+| D20 | Copy, Move and Sync support 1→1, 1→N and N→1 | Use distinct subfolders for consolidation. Many-to-many stays outside scope. |
 
 ## Questions for the freeze review
 

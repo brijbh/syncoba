@@ -34,3 +34,7 @@ Prototype with synthetic data. Review loading, empty, offline, error, keyboard, 
 Show the unique selected size, file count and folder count above the animation. Use a single blue source matrix, a shared junction and curved arrows ending at green destination matrices. Each 10 × 10 grid represents the selected dataset. Report a percentage and rate or connection state next to each destination.
 
 Copy and Back up keep the source full. Move reduces the source only after verified delivery. Pause freezes a branch, disconnection marks it with an amber dashed line, and completion stops its particles. Other destinations proceed independently. Preserve numeric progress and respect reduced-motion preferences. See [interactive preview](PROTOTYPE.md).
+
+## Move review and location selection
+
+Keep the four themes and approved sentence layout. Expose Add source and Add destination for Copy, Move and Sync. Selecting several locations on one side limits the other side to one. Show the complete folder mapping before submission. The Move dialog includes the external-location warning where applicable, original-removal consequences, an accessible plain-text MOVE field, Cancel and a disabled-until-valid Confirm move button. Use [the security contract](SECURITY.md) for authorization.

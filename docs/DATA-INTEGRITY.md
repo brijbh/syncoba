@@ -29,3 +29,9 @@ Keep history outside watched roots. Index original path, run, destination, time 
 Proposed default: wait until the entire plan has passed verification on all required targets before starting cleanup. An optional per-file policy may release a file only after it passes at every required target. Never silently downgrade to fewer targets. A plan change requires a fresh preview and permission. Preserve sources when an endpoint cannot prove content equality.
 
 Record durable receipts per source version and target version. Recheck them and the original before each removal. Block removal on a missing, replaced or unreachable target. If the source cannot be safely removed by identity, retain it for manual cleanup. Journal each removal separately. A crash during cleanup can leave a partially removed tree. Report exactly what remains and reconcile before retrying. Never delete an entire directory recursively to finish a move.
+
+## Multiple mappings · R21 and R22
+
+Apply [Move authorization](SECURITY.md) to all layouts. For multiple inputs, retain independent source identities even where relative names coincide. Under the proposed whole-job policy, all mappings must verify before any source cleanup. Recheck identities immediately before each removal.
+
+Track a common baseline per Sync mapping. Use a shared hub for one-to-many. Compare all relevant revisions before publishing to a shared path. Treat concurrent edits and delete-versus-edit as conflicts. Suppress echoes of the application's own writes by version. A disconnected peer cannot authorize a deletion. Defer ambiguous changes until reconciliation. For many-to-one use disjoint subfolders, each with its own two-way baseline.

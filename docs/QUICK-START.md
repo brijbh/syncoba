@@ -4,11 +4,11 @@
 
 ## Try a backup
 
-1. Select **Back to Home**. Choose **Back up** under “I want to”.
+1. On Home, choose **Back up** under “I want to”.
 2. Choose a sample source and destination. Use **Add destination** to include a second location.
 3. Select **Ready** to review the example checks. Open **Options** to try content verification.
 4. Select **Start backup**. In Activity, pause one destination. Watch the other continue. Resume when ready.
-5. Open **History → Export CSV** after the run. The sample spreadsheet has one row for each destination. Open it in Excel or choose **File → Import → Upload** in Google Sheets.
+5. Open **History → Export CSV** after the run. The sample spreadsheet has one row per source–destination mapping. Open it in Excel or choose **File → Import → Upload** in Google Sheets.
 
 ## Which operation should I choose?
 
@@ -35,3 +35,9 @@ The preview resets on reload. Only the CSV export creates a download. The [walkt
 ## Change the appearance
 
 Choose **Settings → Appearance**. Select Regular Light, Regular Dark, Terminal White or Terminal Dark. The sample changes immediately. Choose **Done** to return to your work.
+
+## Try several locations
+
+Choose Copy, Move or Sync. Use **Add source** to bring several folders to one computer or **Add destination** to reach several locations from one folder. Remove extra locations on one side to switch layouts. Sync is bidirectional.
+
+To preview Move, inspect the source and destination paths, type **MOVE** exactly and select **Confirm move**. Cancel if any location is wrong. The prototype uses sample data.

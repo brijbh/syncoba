@@ -24,6 +24,8 @@ These IDs describe intended behavior. The [feature matrix](FEATURE-MATRIX.md) pr
 | R18 | Review duplicates | Show same-content groups, path conflicts and potential savings separately. Skipping requires an approved rule and a verified retained copy. |
 | R19 | Move to multiple targets | Make each selected destination required. Defer removal until all required copies are committed and content-verified under the chosen policy. |
 | R20 | Optimize each route automatically | Once operation and endpoints are set, evaluate the route, estimate a sustainable rate and tune during authorized work. Expose speed options, measurement status and limits per destination. |
+| R21 | Confirm every Move | Show each resolved path, external storage warning, counts and removal policy. Require exact uppercase `MOVE` and a separate confirmation action. Never remember it across runs. |
+| R22 | Select a layout | Copy, Move and Sync each support one-to-one, one-to-many and many-to-one. Validate mappings before any write. |
 
 ## Operation contract
 
@@ -33,7 +35,7 @@ These IDs describe intended behavior. The [feature matrix](FEATURE-MATRIX.md) pr
 | Move | Remove originals only after verified delivery. | One or multiple required destinations. Retain source if verification fails or source changes. |
 | Back up | Send new and changed data one way. Keep destination-only files. | A destination edit never flows back. Protect it before replacing. A missing backup can be recreated on the next scan. |
 | Mirror | Make the destination match the selected source within scope. | Preview removals, protect excluded files and abort deletion on incomplete scans. |
-| Sync | Apply changes in either direction, including deletions. | Start with two endpoints. Conflicts require an explicit resolution or an approved rule. |
+| Sync | Apply changes in either direction, including deletions. | Use a shared root for one-to-many and isolated destination subfolders for many-to-one. Conflicts require an explicit resolution or an approved rule. |
 | Compare | List differences. | Read-only. Indicate the comparison method. |
 | Verify | Check existing copies against originals or a trusted manifest. | Read-only. Offer repair as a separate plan. |
 
